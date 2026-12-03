@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Live OPD TV Display | Dr. Rakesh Neuro City Hospital</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    body {
+      background: var(--navy);
+      color: #ffffff;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .tv-header {
+      border-bottom: 1px solid rgba(201, 151, 58, 0.28);
+      padding: 16px 0;
+      background: rgba(11, 37, 69, 0.98);
+    }
+    .tv-main {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      padding: 32px 0;
+    }
+    .tv-layout {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 28px;
+      align-items: stretch;
+    }
+    .tv-now-card {
+      background: linear-gradient(155deg, rgba(255,255,255,0.06), rgba(201,151,58,0.08));
+      border: 2px solid var(--gold);
+      border-radius: 26px;
+      padding: 44px 30px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+    }
+    .tv-now-label {
+      font-size: 0.92rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gold-light);
+    }
+    .tv-now-token {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(4.2rem, 8vw, 6.5rem);
+      font-weight: 700;
+      color: var(--gold);
+      line-height: 1.05;
+      margin: 14px 0;
+    }
+    .tv-now-patient {
+      font-size: 1.35rem;
+      font-weight: 600;
+      color: #ffffff;
+    }
+    .tv-upcoming-card {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(201, 151, 58, 0.25);
+      border-radius: 26px;
+      padding: 28px;
+    }
+    .tv-up-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 18px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 14px;
+      margin-bottom: 10px;
+    }
+    .tv-up-item.first {
+      border-color: var(--gold);
+      background: rgba(201, 151, 58, 0.14);
+    }
+    .tv-footer {
+      background: var(--gold);
+      color: var(--navy);
+      padding: 12px 0;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+    @media (max-width: 860px) {
+      .tv-layout { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="tv-header">
+    <div class="container" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;">
+      <div class="brand">
+        <img src="assets/rnch-logo.png" alt="RNCH Logo" class="brand-logo" />
+        <div class="brand-text">
+          <h1>Dr. Rakesh Neuro City Hospital</h1>
+          <span>डॉ. राकेश सिंह (न्यूरोसर्जन) • Waiting Room Live Display</span>
+        </div>
+      </div>
+
+      <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+        <span class="nav-live-pill"><span class="dot-live"></span> LIVE SYNC</span>
+        <span id="tvClock" style="font-weight:700;color:var(--gold-light);font-size:0.95rem;">--:--</span>
+        <a href="admin.html" class="btn btn-outline-light" style="padding:7px 14px;min-height:36px;font-size:0.78rem;">Staff Admin</a>
+        <a href="index.html" class="btn btn-gold" style="padding:7px 14px;min-height:36px;font-size:0.78rem;">Patient Site</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="tv-main">
+    <div class="container tv-layout">
+      <div class="tv-now-card">
+        <div class="tv-now-label">NOW SERVING • अभी डॉक्टर के पास</div>
+        <div class="tv-now-token" id="tvNowServing">OPD-12</div>
+        <div class="tv-now-patient" id="tvPatientName">Patient: —</div>
+        <div style="margin-top:16px;font-size:0.88rem;color:rgba(255,255,255,0.65);">
+          कृपया अपना टोकन नंबर आने पर ही डॉक्टर के केबिन में प्रवेश करें।
+        </div>
+      </div>
+
+      <div class="tv-upcoming-card">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;">
+          <strong style="font-size:1.05rem;color:var(--gold);letter-spacing:0.06em;text-transform:uppercase;">Upcoming Tokens • अगले नंबर</strong>
+          <span style="font-size:0.82rem;color:rgba(255,255,255,0.65);">Waiting: <strong id="tvWaitCount">0</strong></span>
+        </div>
+        <div id="tvUpcomingList"></div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="tv-footer">
+    <div class="container" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;">
+      <span>24×7 Neuro &amp; Trauma Emergency • ICU • Ventilator • EEG • EMG • NCV</span>
+      <span>Appointment Helpline: 8869883121 • 8474913803</span>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
