@@ -1,3 +1,7 @@
+// Optional: Paste your Razorpay public Test Key ID ('rzp_test_...') below to open the real Razorpay Checkout popup.
+// NEVER put your Razorpay Key Secret in frontend code. Leave '' to use the built-in UPI QR Demo modal.
+const RAZORPAY_KEY_ID = '';
+
 const STORAGE_KEY = 'rnch_opd_queue_v1';
 const syncChannel = typeof BroadcastChannel !== 'undefined' ? new BroadcastChannel('rnch_opd_sync') : null;
 
@@ -280,9 +284,26 @@ if (bookingForm) {
     };
 
     if (selectedPaymentMode === 'Online') {
-      setText('payModalTitle', `Pay OPD Fee: ₹${fee}`);
-      setText('payModalPatient', `Patient: ${pendingBooking.name} (${pendingBooking.visitType})`);
-      openModal('paymentModal');
+      if (RAZORPAY_KEY_ID && typeof Razorpay !== 'undefined') {
+        const rzp = new Razorpay({
+          key: RAZORPAY_KEY_ID,
+          amount: fee * 100,
+          currency: 'INR',
+          name: 'Dr. Rakesh Neuro City Hospital',
+          description: `${visitType} OPD Token (${pendingBooking.token})`,
+          prefill: { name, contact: phone },
+          theme: { color: '#0d9488' },
+          handler: (response) => {
+            pendingBooking.id = response.razorpay_payment_id || pendingBooking.id;
+            finalizeBooking();
+          }
+        });
+        rzp.open();
+      } else {
+        setText('payModalTitle', `Pay OPD Fee: ₹${fee}`);
+        setText('payModalPatient', `Patient: ${pendingBooking.name} (${pendingBooking.visitType})`);
+        openModal('paymentModal');
+      }
     } else {
       finalizeBooking();
     }
