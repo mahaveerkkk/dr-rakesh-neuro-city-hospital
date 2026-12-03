@@ -505,6 +505,7 @@ if (document.getElementById('tvClock')) {
   const updateClock = () => {
     const now = new Date();
     setText('tvClock', now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }));
+    setText('tvDateLabel', now.toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short' }));
   };
   updateClock();
   setInterval(updateClock, 10000);

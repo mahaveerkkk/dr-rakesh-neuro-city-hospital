@@ -10,86 +10,162 @@
   <link rel="stylesheet" href="styles.css" />
   <style>
     body {
-      background: var(--navy);
+      background:
+        radial-gradient(circle at 15% 25%, rgba(13, 148, 136, 0.18), transparent 45%),
+        radial-gradient(circle at 85% 75%, rgba(2, 132, 199, 0.14), transparent 45%),
+        #071120;
       color: #ffffff;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
     }
     .tv-header {
-      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-      padding: 16px 0;
-      background: rgba(15, 23, 42, 0.98);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 14px 0;
+      background: rgba(7, 17, 32, 0.92);
+      backdrop-filter: blur(12px);
+    }
+    .tv-clock-box {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      padding: 6px 14px;
+      text-align: right;
+    }
+    .tv-clock-box strong {
+      display: block;
+      font-size: 1.05rem;
+      color: #ffffff;
+      line-height: 1.1;
+    }
+    .tv-clock-box span {
+      font-size: 0.7rem;
+      color: #94a3b8;
     }
     .tv-main {
       flex: 1;
       display: flex;
       align-items: center;
-      padding: 32px 0;
+      padding: 26px 0;
     }
     .tv-layout {
       display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 28px;
+      grid-template-columns: 1.12fr 0.88fr;
+      gap: 24px;
       align-items: stretch;
     }
     .tv-now-card {
-      background: linear-gradient(155deg, rgba(255,255,255,0.06), rgba(13,148,136,0.14));
+      background: linear-gradient(155deg, rgba(255,255,255,0.06), rgba(13,148,136,0.16));
       border: 2px solid #2dd4bf;
-      border-radius: 24px;
-      padding: 44px 30px;
+      border-radius: 26px;
+      padding: 36px 28px;
       text-align: center;
       display: flex;
       flex-direction: column;
-      justify-content: center;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+      justify-content: space-between;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
     }
-    .tv-now-label {
-      font-size: 0.9rem;
-      font-weight: 700;
-      letter-spacing: 2px;
-      text-transform: uppercase;
+    .tv-now-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0 auto;
+      background: rgba(45, 212, 191, 0.16);
+      border: 1px solid rgba(45, 212, 191, 0.45);
       color: #5eead4;
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
     }
     .tv-now-token {
-      font-size: clamp(4rem, 8vw, 6.2rem);
+      font-size: clamp(4.2rem, 8.5vw, 6.8rem);
       font-weight: 800;
       color: #ffffff;
-      line-height: 1.05;
-      margin: 14px 0;
-      letter-spacing: -0.02em;
+      line-height: 1;
+      margin: 18px 0 10px;
+      letter-spacing: -0.03em;
+      text-shadow: 0 8px 30px rgba(45, 212, 191, 0.25);
     }
     .tv-now-patient {
-      font-size: 1.3rem;
-      font-weight: 600;
+      font-size: 1.35rem;
+      font-weight: 700;
       color: #e2e8f0;
     }
+    .tv-cabin-banner {
+      margin-top: 20px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 14px;
+      padding: 12px 16px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: #cbd5e1;
+    }
+    .tv-right-col {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
     .tv-upcoming-card {
+      flex: 1;
       background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 24px;
-      padding: 28px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 22px;
+      padding: 24px;
     }
     .tv-up-item {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 14px 18px;
+      padding: 13px 16px;
       background: rgba(255, 255, 255, 0.05);
       border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 14px;
+      border-radius: 12px;
       margin-bottom: 10px;
     }
     .tv-up-item.first {
       border-color: #2dd4bf;
-      background: rgba(13, 148, 136, 0.18);
+      background: rgba(13, 148, 136, 0.2);
     }
-    .tv-footer {
+    .tv-info-strip {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 18px;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .tv-info-strip img {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: top;
+      border: 2px solid #2dd4bf;
+    }
+    .tv-ticker {
       background: var(--teal);
       color: #ffffff;
-      padding: 12px 0;
+      padding: 10px 0;
+      overflow: hidden;
       font-weight: 600;
-      font-size: 0.88rem;
+      font-size: 0.9rem;
+    }
+    .tv-ticker-track {
+      display: flex;
+      white-space: nowrap;
+      animation: tvScroll 28s linear infinite;
+    }
+    .tv-ticker-track span {
+      padding: 0 32px;
+    }
+    @keyframes tvScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
     }
     @media (max-width: 860px) {
       .tv-layout { grid-template-columns: 1fr; }
@@ -104,13 +180,16 @@
         <img src="assets/rnch-logo.png" alt="RNCH Logo" class="brand-logo" />
         <div class="brand-text">
           <h1 style="color:#fff;">Dr. Rakesh Neuro City Hospital</h1>
-          <span style="color:#94a3b8;">डॉ. राकेश सिंह (न्यूरोसर्जन) • Waiting Room Live Display</span>
+          <span style="color:#94a3b8;">Waiting Room Live OPD Display • Pilibhit</span>
         </div>
       </div>
 
-      <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
         <span class="nav-live-pill"><span class="dot-live green"></span> LIVE SYNC</span>
-        <span id="tvClock" style="font-weight:700;color:#e2e8f0;font-size:0.95rem;">--:--</span>
+        <div class="tv-clock-box">
+          <strong id="tvClock">--:--</strong>
+          <span id="tvDateLabel">Today</span>
+        </div>
         <a href="admin.html" class="btn btn-outline-light" style="padding:7px 14px;min-height:36px;font-size:0.78rem;">Staff Admin</a>
         <a href="index.html" class="btn btn-teal" style="padding:7px 14px;min-height:36px;font-size:0.78rem;">Patient Site</a>
       </div>
@@ -119,31 +198,56 @@
 
   <main class="tv-main">
     <div class="container tv-layout">
+      <!-- Left: Hero Current Token -->
       <div class="tv-now-card">
-        <div class="tv-now-label">NOW SERVING • अभी डॉक्टर के पास</div>
-        <div class="tv-now-token" id="tvNowServing">OPD-12</div>
-        <div class="tv-now-patient" id="tvPatientName">Patient: —</div>
-        <div style="margin-top:16px;font-size:0.88rem;color:#94a3b8;">
-          कृपया अपना टोकन नंबर आने पर ही डॉक्टर के केबिन में प्रवेश करें।
+        <div>
+          <span class="tv-now-pill"><span class="dot-live green"></span> NOW SERVING • अभी डॉक्टर के पास</span>
+        </div>
+        <div>
+          <div class="tv-now-token" id="tvNowServing">OPD-12</div>
+          <div class="tv-now-patient" id="tvPatientName">Patient: —</div>
+        </div>
+        <div class="tv-cabin-banner">
+          कृपया अपना टोकन नंबर आने पर ही डॉक्टर के केबिन में प्रवेश करें।<br />
+          <span style="font-size:0.8rem;color:#94a3b8;">Please proceed to Dr. Rakesh Singh's consultation cabin when your token is called.</span>
         </div>
       </div>
 
-      <div class="tv-upcoming-card">
-        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;">
-          <strong style="font-size:1.02rem;color:#5eead4;letter-spacing:0.06em;text-transform:uppercase;">Upcoming Tokens • अगले नंबर</strong>
-          <span style="font-size:0.82rem;color:#94a3b8;">Waiting: <strong id="tvWaitCount" style="color:#fff;">0</strong></span>
+      <!-- Right: Upcoming Queue & Doctor Strip -->
+      <div class="tv-right-col">
+        <div class="tv-upcoming-card">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;">
+            <strong style="font-size:0.98rem;color:#5eead4;letter-spacing:0.06em;text-transform:uppercase;">Upcoming Tokens • अगले नंबर</strong>
+            <span style="font-size:0.82rem;color:#94a3b8;">Waiting: <strong id="tvWaitCount" style="color:#fff;">0</strong></span>
+          </div>
+          <div id="tvUpcomingList"></div>
         </div>
-        <div id="tvUpcomingList"></div>
+
+        <div class="tv-info-strip">
+          <img src="assets/dr-rakesh-singh.png" alt="Dr. Rakesh Singh" />
+          <div>
+            <strong style="font-size:0.95rem;color:#fff;display:block;">डॉ. राकेश सिंह (Dr. Rakesh Singh)</strong>
+            <span style="font-size:0.78rem;color:#5eead4;font-weight:600;">MBBS, MS, DNBss • Neurosurgeon (Brain, Spine &amp; Nerve)</span>
+            <div style="font-size:0.74rem;color:#94a3b8;">Ex-Max, B.L. Kapur &amp; GTB Hospital, Delhi</div>
+          </div>
+        </div>
       </div>
     </div>
   </main>
 
-  <footer class="tv-footer">
-    <div class="container" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;">
-      <span>24×7 Neuro &amp; Trauma Emergency • ICU • Ventilator • EEG • EMG • NCV</span>
-      <span>Appointment Helpline: 8869883121 • 8474913803</span>
+  <div class="tv-ticker">
+    <div class="tv-ticker-track">
+      <span>24×7 Neuro &amp; Trauma Emergency: 8869883121, 8474913803</span>
+      <span>•</span>
+      <span>ICU, वेंटिलेटर, EEG, EMG, NCV (नसों की जांच) की सुविधा उपलब्ध</span>
+      <span>•</span>
+      <span>ऑनलाइन OPD टोकन व डिजिटल रसीद से बिना लाइन में लगे सीधे पर्चा प्राप्त करें</span>
+      <span>•</span>
+      <span>24×7 Neuro &amp; Trauma Emergency: 8869883121, 8474913803</span>
+      <span>•</span>
+      <span>ICU, वेंटिलेटर, EEG, EMG, NCV (नसों की जांच) की सुविधा उपलब्ध</span>
     </div>
-  </footer>
+  </div>
 
   <script src="app.js"></script>
 </body>
