@@ -6,7 +6,7 @@
   <title>Live OPD TV Display | Dr. Rakesh Neuro City Hospital</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@600&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
   <style>
     body {
@@ -17,9 +17,9 @@
       flex-direction: column;
     }
     .tv-header {
-      border-bottom: 1px solid rgba(201, 151, 58, 0.28);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
       padding: 16px 0;
-      background: rgba(11, 37, 69, 0.98);
+      background: rgba(15, 23, 42, 0.98);
     }
     .tv-main {
       flex: 1;
@@ -34,9 +34,9 @@
       align-items: stretch;
     }
     .tv-now-card {
-      background: linear-gradient(155deg, rgba(255,255,255,0.06), rgba(201,151,58,0.08));
-      border: 2px solid var(--gold);
-      border-radius: 26px;
+      background: linear-gradient(155deg, rgba(255,255,255,0.06), rgba(13,148,136,0.14));
+      border: 2px solid #2dd4bf;
+      border-radius: 24px;
       padding: 44px 30px;
       text-align: center;
       display: flex;
@@ -45,29 +45,29 @@
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
     }
     .tv-now-label {
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       font-weight: 700;
       letter-spacing: 2px;
       text-transform: uppercase;
-      color: var(--gold-light);
+      color: #5eead4;
     }
     .tv-now-token {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(4.2rem, 8vw, 6.5rem);
-      font-weight: 700;
-      color: var(--gold);
+      font-size: clamp(4rem, 8vw, 6.2rem);
+      font-weight: 800;
+      color: #ffffff;
       line-height: 1.05;
       margin: 14px 0;
+      letter-spacing: -0.02em;
     }
     .tv-now-patient {
-      font-size: 1.35rem;
+      font-size: 1.3rem;
       font-weight: 600;
-      color: #ffffff;
+      color: #e2e8f0;
     }
     .tv-upcoming-card {
       background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(201, 151, 58, 0.25);
-      border-radius: 26px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 24px;
       padding: 28px;
     }
     .tv-up-item {
@@ -75,21 +75,21 @@
       align-items: center;
       justify-content: space-between;
       padding: 14px 18px;
-      background: rgba(255, 255, 255, 0.06);
+      background: rgba(255, 255, 255, 0.05);
       border: 1px solid rgba(255, 255, 255, 0.08);
       border-radius: 14px;
       margin-bottom: 10px;
     }
     .tv-up-item.first {
-      border-color: var(--gold);
-      background: rgba(201, 151, 58, 0.14);
+      border-color: #2dd4bf;
+      background: rgba(13, 148, 136, 0.18);
     }
     .tv-footer {
-      background: var(--gold);
-      color: var(--navy);
+      background: var(--teal);
+      color: #ffffff;
       padding: 12px 0;
-      font-weight: 700;
-      font-size: 0.9rem;
+      font-weight: 600;
+      font-size: 0.88rem;
     }
     @media (max-width: 860px) {
       .tv-layout { grid-template-columns: 1fr; }
@@ -103,16 +103,16 @@
       <div class="brand">
         <img src="assets/rnch-logo.png" alt="RNCH Logo" class="brand-logo" />
         <div class="brand-text">
-          <h1>Dr. Rakesh Neuro City Hospital</h1>
-          <span>डॉ. राकेश सिंह (न्यूरोसर्जन) • Waiting Room Live Display</span>
+          <h1 style="color:#fff;">Dr. Rakesh Neuro City Hospital</h1>
+          <span style="color:#94a3b8;">डॉ. राकेश सिंह (न्यूरोसर्जन) • Waiting Room Live Display</span>
         </div>
       </div>
 
       <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
-        <span class="nav-live-pill"><span class="dot-live"></span> LIVE SYNC</span>
-        <span id="tvClock" style="font-weight:700;color:var(--gold-light);font-size:0.95rem;">--:--</span>
+        <span class="nav-live-pill"><span class="dot-live green"></span> LIVE SYNC</span>
+        <span id="tvClock" style="font-weight:700;color:#e2e8f0;font-size:0.95rem;">--:--</span>
         <a href="admin.html" class="btn btn-outline-light" style="padding:7px 14px;min-height:36px;font-size:0.78rem;">Staff Admin</a>
-        <a href="index.html" class="btn btn-gold" style="padding:7px 14px;min-height:36px;font-size:0.78rem;">Patient Site</a>
+        <a href="index.html" class="btn btn-teal" style="padding:7px 14px;min-height:36px;font-size:0.78rem;">Patient Site</a>
       </div>
     </div>
   </header>
@@ -123,15 +123,15 @@
         <div class="tv-now-label">NOW SERVING • अभी डॉक्टर के पास</div>
         <div class="tv-now-token" id="tvNowServing">OPD-12</div>
         <div class="tv-now-patient" id="tvPatientName">Patient: —</div>
-        <div style="margin-top:16px;font-size:0.88rem;color:rgba(255,255,255,0.65);">
+        <div style="margin-top:16px;font-size:0.88rem;color:#94a3b8;">
           कृपया अपना टोकन नंबर आने पर ही डॉक्टर के केबिन में प्रवेश करें।
         </div>
       </div>
 
       <div class="tv-upcoming-card">
         <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;">
-          <strong style="font-size:1.05rem;color:var(--gold);letter-spacing:0.06em;text-transform:uppercase;">Upcoming Tokens • अगले नंबर</strong>
-          <span style="font-size:0.82rem;color:rgba(255,255,255,0.65);">Waiting: <strong id="tvWaitCount">0</strong></span>
+          <strong style="font-size:1.02rem;color:#5eead4;letter-spacing:0.06em;text-transform:uppercase;">Upcoming Tokens • अगले नंबर</strong>
+          <span style="font-size:0.82rem;color:#94a3b8;">Waiting: <strong id="tvWaitCount" style="color:#fff;">0</strong></span>
         </div>
         <div id="tvUpcomingList"></div>
       </div>

@@ -6,10 +6,10 @@
   <title>Staff Admin Panel | Dr. Rakesh Neuro City Hospital</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@600&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
   <style>
-    body { background: var(--off); padding-bottom: 40px; }
+    body { background: var(--bg-soft); padding-bottom: 40px; }
     .admin-main { padding: 28px 0 60px; }
     .admin-top-card {
       background: #ffffff;
@@ -36,7 +36,7 @@
       border-radius: 16px;
       padding: 18px 20px;
       box-shadow: var(--shadow-sm);
-      border-top: 3px solid var(--gold);
+      border-top: 3px solid var(--teal);
     }
     .kpi-card small {
       display: block;
@@ -48,11 +48,10 @@
     }
     .kpi-card strong {
       display: block;
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 2.1rem;
-      font-weight: 700;
+      font-size: 1.95rem;
+      font-weight: 800;
       color: var(--navy);
-      line-height: 1.15;
+      line-height: 1.2;
       margin-top: 4px;
     }
     .panel-box {
@@ -72,10 +71,10 @@
     .filter-bar select {
       padding: 10px 12px;
       border-radius: 8px;
-      border: 1px solid #cbd5e1;
+      border: 1px solid var(--border-strong);
       font-size: 0.85rem;
       font-family: inherit;
-      background: var(--off);
+      background: var(--bg-soft);
       color: var(--navy);
       min-height: 42px;
     }
@@ -87,7 +86,7 @@
     table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
     }
     th, td {
       padding: 12px 14px;
@@ -98,12 +97,12 @@
       background: var(--navy);
       color: #ffffff;
       font-weight: 600;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       letter-spacing: 0.04em;
       text-transform: uppercase;
     }
     tr:hover td {
-      background: var(--gold-pale);
+      background: var(--teal-soft);
     }
     .status-pill {
       padding: 4px 10px;
@@ -112,16 +111,16 @@
       font-weight: 700;
       display: inline-block;
     }
-    .st-waiting { background: #fef3c7; color: #92400e; }
-    .st-doctor { background: #dbeafe; color: #1e40af; }
+    .st-waiting { background: #fffbeb; color: #92400e; }
+    .st-doctor { background: #eff6ff; color: #1e40af; }
     .st-done { background: var(--green-bg); color: var(--green); }
     .action-mini {
       padding: 6px 10px;
       border-radius: 6px;
       font-size: 0.74rem;
       font-weight: 700;
-      background: var(--off);
-      border: 1px solid #cbd5e1;
+      background: var(--bg-soft);
+      border: 1px solid var(--border-strong);
       color: var(--navy);
       margin: 2px 3px 2px 0;
     }
@@ -131,9 +130,9 @@
       color: #ffffff;
     }
     .action-mini.gold {
-      background: var(--gold);
-      border-color: var(--gold);
-      color: var(--navy);
+      background: var(--teal);
+      border-color: var(--teal);
+      color: #ffffff;
     }
     @media (max-width: 960px) {
       .kpi-grid { grid-template-columns: 1fr 1fr; }
@@ -159,8 +158,8 @@
       </a>
 
       <div class="nav-actions">
-        <a href="index.html" class="btn btn-outline-light" style="padding:8px 14px;min-height:36px;font-size:0.8rem;">Patient Site</a>
-        <a href="tv.html" class="btn btn-gold" style="padding:8px 14px;min-height:36px;font-size:0.8rem;">Open TV Screen ↗</a>
+        <a href="index.html" class="btn btn-outline" style="padding:8px 14px;min-height:36px;font-size:0.8rem;">Patient Site</a>
+        <a href="tv.html" class="btn btn-teal" style="padding:8px 14px;min-height:36px;font-size:0.8rem;">Open TV Screen ↗</a>
       </div>
     </div>
   </header>
@@ -169,19 +168,19 @@
     <!-- Top Control Header -->
     <div class="admin-top-card">
       <div>
-        <span class="section-tag" style="margin-bottom:6px;">Live Reception Desk</span>
-        <h2 style="font-family:'Cormorant Garamond',serif;font-size:1.75rem;color:var(--navy);line-height:1.15;">OPD Token Queue &amp; Collection Manager</h2>
-        <p style="font-size:0.84rem;color:var(--muted);">Changes here automatically update the Patient Website and Waiting Room TV Screen.</p>
+        <span class="section-kicker" style="margin-bottom:4px;">Live Reception Desk</span>
+        <h2 style="font-family:'Lora',serif;font-size:1.65rem;color:var(--navy);line-height:1.2;">OPD Token Queue &amp; Collection Manager</h2>
+        <p style="font-size:0.84rem;color:var(--muted);">Changes here automatically sync with the Patient Website and Waiting Room TV Screen.</p>
       </div>
       <div style="display:flex;gap:10px;flex-wrap:wrap;">
-        <button class="btn btn-gold" onclick="callNextToken()">Call Next Token →</button>
-        <button class="btn btn-navy" onclick="toggleQuickAdd()">+ Add Call / Walk-in</button>
+        <button class="btn btn-teal" onclick="callNextToken()">Call Next Token →</button>
+        <button class="btn btn-primary" onclick="toggleQuickAdd()">+ Add Call / Walk-in</button>
         <button class="btn btn-outline" onclick="resetDemoData()">Reset Demo</button>
       </div>
     </div>
 
     <!-- Quick Add Phone Call / Walk-in Form -->
-    <div id="quickAddBox" class="panel-box" style="display:none;margin-bottom:20px;background:var(--gold-pale);border-color:rgba(201,151,58,0.4);">
+    <div id="quickAddBox" class="panel-box" style="display:none;margin-bottom:20px;background:var(--teal-soft);border-color:#99f6e4;">
       <h3 style="font-size:1rem;font-weight:700;color:var(--navy);margin-bottom:12px;">Issue Unified Token (Phone Call / Walk-in Patient)</h3>
       <form id="quickAddForm" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;align-items:end;">
         <div class="form-group">
@@ -217,7 +216,7 @@
             <option value="Pay at Counter">Pending Payment</option>
           </select>
         </div>
-        <button type="submit" class="btn btn-navy" style="min-height:44px;">Issue Token</button>
+        <button type="submit" class="btn btn-primary" style="min-height:44px;">Issue Token</button>
       </form>
     </div>
 
@@ -293,7 +292,7 @@
       <div class="receipt-card" id="receiptContent">
         <div class="receipt-head">
           <div style="display:flex;align-items:center;gap:10px;">
-            <img src="assets/rnch-logo.png" alt="RNCH" style="width:40px;height:40px;border-radius:50%;border:1.5px solid var(--gold);background:#fff;" />
+            <img src="assets/rnch-logo.png" alt="RNCH" style="width:40px;height:40px;border-radius:50%;border:1.5px solid var(--teal);background:#fff;" />
             <div>
               <strong style="font-size:0.92rem;color:var(--navy);">Dr. Rakesh Neuro City Hospital</strong>
               <div style="font-size:0.72rem;color:var(--muted);">Madhotanda Road, Pilibhit • 8869883121</div>
@@ -319,8 +318,8 @@
       </div>
 
       <div class="no-print" style="display:flex;gap:10px;margin-top:14px;">
-        <button class="btn btn-navy" style="flex:1;" onclick="window.print()">Print OPD Parcha</button>
-        <a id="recWhatsappLink" href="#" target="_blank" rel="noopener" class="btn btn-gold" style="flex:1;">Send on WhatsApp</a>
+        <button class="btn btn-primary" style="flex:1;" onclick="window.print()">Print OPD Parcha</button>
+        <a id="recWhatsappLink" href="#" target="_blank" rel="noopener" class="btn btn-teal" style="flex:1;">Send on WhatsApp</a>
       </div>
     </div>
   </div>

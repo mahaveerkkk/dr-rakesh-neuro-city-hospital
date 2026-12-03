@@ -314,10 +314,10 @@ function syncAllDisplays() {
     tvUpcoming.innerHTML = waitingList.slice(0, 5).map((w, idx) => `
       <div class="tv-up-item ${idx === 0 ? 'first' : ''}">
         <div>
-          <strong style="color:var(--gold);font-size:1.3rem;">${w.token}</strong>
+          <strong style="color:#2dd4bf;font-size:1.3rem;">${w.token}</strong>
           <span style="color:#ffffff;font-size:0.98rem;margin-left:12px;">${w.name}</span>
         </div>
-        <span style="font-size:0.74rem;font-weight:700;color:${idx === 0 ? 'var(--gold-light)' : '#94a3b8'};">
+        <span style="font-size:0.74rem;font-weight:700;color:${idx === 0 ? '#5eead4' : '#94a3b8'};">
           ${idx === 0 ? 'NEXT IN LINE' : 'WAITING'}
         </span>
       </div>
