@@ -1,4 +1,5 @@
 const STORAGE_KEY = 'rnch_opd_queue_v1';
+const syncChannel = typeof BroadcastChannel !== 'undefined' ? new BroadcastChannel('rnch_opd_sync') : null;
 
 const todayISO = () => new Date().toISOString().split('T')[0];
 
@@ -107,6 +108,7 @@ function loadQueue() {
 function saveQueue() {
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(queueData));
+    if (syncChannel) syncChannel.postMessage({ type: 'QUEUE_UPDATED' });
   } catch (e) {
     console.warn('Could not save localStorage', e);
   }
@@ -374,7 +376,9 @@ function renderStaffTable() {
         <td>
           ${item.status === 'Waiting' ? `<button class="action-mini primary" onclick="setStatus('${item.id}','With Doctor')">Call In</button>` : ''}
           ${item.status === 'With Doctor' ? `<button class="action-mini gold" onclick="setStatus('${item.id}','Completed')">Done</button>` : ''}
+          ${item.status !== 'Waiting' ? `<button class="action-mini" onclick="setStatus('${item.id}','Waiting')" title="Move back to Waiting">Undo</button>` : ''}
           ${item.payment === 'Pay at Counter' ? `<button class="action-mini" onclick="markPaid('${item.id}')">Mark Paid</button>` : ''}
+          ${item.payment === 'Paid Counter' ? `<button class="action-mini" onclick="unmarkPaid('${item.id}')" title="Revert payment to pending">Unpay</button>` : ''}
           <button class="action-mini" onclick="viewItemReceipt('${item.id}')">Print Parcha</button>
         </td>
       </tr>
@@ -396,6 +400,12 @@ function setStatus(id, newStatus) {
 function markPaid(id) {
   const target = queueData.find(x => x.id === id);
   if (target) target.payment = 'Paid Counter';
+  saveQueue();
+}
+
+function unmarkPaid(id) {
+  const target = queueData.find(x => x.id === id);
+  if (target) target.payment = 'Pay at Counter';
   saveQueue();
 }
 
@@ -482,6 +492,13 @@ window.addEventListener('storage', (e) => {
     syncAllDisplays();
   }
 });
+
+if (syncChannel) {
+  syncChannel.onmessage = () => {
+    queueData = loadQueue();
+    syncAllDisplays();
+  };
+}
 
 // Live Clock for TV Display
 if (document.getElementById('tvClock')) {
