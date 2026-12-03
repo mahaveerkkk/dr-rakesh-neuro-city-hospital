@@ -182,14 +182,16 @@
     <!-- Quick Add Phone Call / Walk-in Form -->
     <div id="quickAddBox" class="panel-box" style="display:none;margin-bottom:20px;background:var(--teal-soft);border-color:#99f6e4;">
       <h3 style="font-size:1rem;font-weight:700;color:var(--navy);margin-bottom:12px;">Issue Unified Token (Phone Call / Walk-in Patient)</h3>
-      <form id="quickAddForm" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;align-items:end;">
+      <form id="quickAddForm" novalidate style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;align-items:start;">
         <div class="form-group">
           <label>Patient Name *</label>
-          <input type="text" id="qaName" placeholder="Full Name" required />
+          <input type="text" id="qaName" placeholder="Full Name" required maxlength="60" />
+          <span class="field-error" id="errQaName"></span>
         </div>
         <div class="form-group">
           <label>Mobile Number *</label>
-          <input type="tel" id="qaPhone" placeholder="10-digit mobile" required maxlength="10" />
+          <input type="tel" id="qaPhone" placeholder="10-digit mobile" required inputmode="numeric" maxlength="10" />
+          <span class="field-error" id="errQaPhone"></span>
         </div>
         <div class="form-group">
           <label>City / Village</label>

@@ -809,6 +809,18 @@ section {
   box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.12);
 }
 
+.form-group input.input-invalid {
+  border-color: var(--crimson);
+  background: #fef2f2;
+}
+
+.field-error {
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--crimson);
+  min-height: 16px;
+}
+
 .visit-type-row,
 .payment-choice-grid {
   display: grid;

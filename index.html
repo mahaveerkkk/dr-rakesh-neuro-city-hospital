@@ -233,7 +233,7 @@
             <div class="b-step"><span>2</span><div data-en="UPI / Counter Pay" data-hi="पेमेंट चुनें">UPI / Counter Pay</div></div>
             <div class="b-step"><span>3</span><div data-en="Token &amp; Parcha" data-hi="टोकन व पर्चा">Token &amp; Parcha</div></div>
           </div>
-          <form id="bookingForm" class="form-grid">
+          <form id="bookingForm" class="form-grid" novalidate>
             <div class="form-group full">
               <label data-en="Visit Type" data-hi="मरीज़ का प्रकार">Visit Type</label>
               <div class="visit-type-row">
@@ -250,27 +250,32 @@
 
             <div class="form-group">
               <label for="patientName" data-en="Patient Full Name *" data-hi="मरीज़ का पूरा नाम *">Patient Full Name *</label>
-              <input type="text" id="patientName" required placeholder="e.g. Ramesh Kumar" />
+              <input type="text" id="patientName" required minlength="2" maxlength="60" placeholder="e.g. Ramesh Kumar" />
+              <span class="field-error" id="errPatientName"></span>
             </div>
 
             <div class="form-group">
               <label for="patientPhone" data-en="Mobile Number (WhatsApp) *" data-hi="मोबाइल नंबर (WhatsApp) *">Mobile Number (WhatsApp) *</label>
-              <input type="tel" id="patientPhone" required pattern="[0-9]{10}" maxlength="10" placeholder="10-digit mobile number" />
+              <input type="tel" id="patientPhone" required inputmode="numeric" maxlength="10" placeholder="10-digit mobile number" />
+              <span class="field-error" id="errPatientPhone"></span>
             </div>
 
             <div class="form-group">
               <label for="patientAge" data-en="Age &amp; Gender" data-hi="उम्र व लिंग">Age &amp; Gender</label>
-              <input type="text" id="patientAge" placeholder="e.g. 42 / Male" />
+              <input type="text" id="patientAge" maxlength="25" placeholder="e.g. 42 / Male" />
+              <span class="field-error" id="errPatientAge"></span>
             </div>
 
             <div class="form-group">
               <label for="patientCity" data-en="Village / City" data-hi="गाँव / शहर">Village / City</label>
-              <input type="text" id="patientCity" placeholder="e.g. Pilibhit / Bisalpur" />
+              <input type="text" id="patientCity" maxlength="40" placeholder="e.g. Pilibhit / Bisalpur" />
+              <span class="field-error" id="errPatientCity"></span>
             </div>
 
             <div class="form-group">
               <label for="opdDate" data-en="Appointment Date" data-hi="अपॉइंटमेंट की तारीख">Appointment Date</label>
               <input type="date" id="opdDate" required />
+              <span class="field-error" id="errOpdDate"></span>
             </div>
 
             <div class="form-group">

@@ -190,11 +190,74 @@ function updateBookingButtonText() {
   }
 }
 
+// Validation Helpers
+function setFieldError(inputId, errId, msg) {
+  const inp = document.getElementById(inputId);
+  const err = document.getElementById(errId);
+  if (inp) inp.classList.toggle('input-invalid', Boolean(msg));
+  if (err) err.textContent = msg || '';
+}
+
+function isValidName(name) {
+  return name.length >= 2 && /[a-zA-Z\u0900-\u097F]/.test(name);
+}
+
+function isValidIndianPhone(phone) {
+  return /^[6-9]\d{9}$/.test(phone);
+}
+
+['patientPhone', 'qaPhone'].forEach(id => {
+  const el = document.getElementById(id);
+  if (el) {
+    el.addEventListener('input', () => {
+      el.value = el.value.replace(/\D/g, '').slice(0, 10);
+      setFieldError(id, id === 'patientPhone' ? 'errPatientPhone' : 'errQaPhone', '');
+    });
+  }
+});
+
+['patientName', 'qaName'].forEach(id => {
+  const el = document.getElementById(id);
+  if (el) {
+    el.addEventListener('input', () => {
+      setFieldError(id, id === 'patientName' ? 'errPatientName' : 'errQaName', '');
+    });
+  }
+});
+
 // Booking Form (index.html)
 const bookingForm = document.getElementById('bookingForm');
 if (bookingForm) {
   bookingForm.addEventListener('submit', (e) => {
     e.preventDefault();
+    const name = document.getElementById('patientName').value.trim();
+    const phone = document.getElementById('patientPhone').value.trim();
+    const dateVal = document.getElementById('opdDate').value;
+
+    let hasError = false;
+    if (!isValidName(name)) {
+      setFieldError('patientName', 'errPatientName', currentLang === 'hi' ? 'कृपया सही नाम लिखें (कम से कम 2 अक्षर)' : 'Please enter a valid full name (min 2 letters)');
+      hasError = true;
+    } else {
+      setFieldError('patientName', 'errPatientName', '');
+    }
+
+    if (!isValidIndianPhone(phone)) {
+      setFieldError('patientPhone', 'errPatientPhone', currentLang === 'hi' ? 'कृपया 10 अंकों का सही मोबाइल नंबर डालें' : 'Enter a valid 10-digit Indian mobile number');
+      hasError = true;
+    } else {
+      setFieldError('patientPhone', 'errPatientPhone', '');
+    }
+
+    if (!dateVal || dateVal < todayISO()) {
+      setFieldError('opdDate', 'errOpdDate', currentLang === 'hi' ? 'आज या आने वाली तारीख चुनें' : 'Please select today or a future date');
+      hasError = true;
+    } else {
+      setFieldError('opdDate', 'errOpdDate', '');
+    }
+
+    if (hasError) return;
+
     const visitType = document.querySelector('input[name="visitType"]:checked').value;
     const fee = getSelectedFee();
     const nextNum = getNextTokenNumber();
@@ -203,11 +266,11 @@ if (bookingForm) {
       id: 'RNCH-' + Math.floor(1000 + Math.random() * 9000),
       tokenNum: nextNum,
       token: `OPD-${nextNum}`,
-      name: document.getElementById('patientName').value.trim(),
-      phone: document.getElementById('patientPhone').value.trim(),
+      name,
+      phone,
       age: document.getElementById('patientAge').value.trim() || '—',
       city: document.getElementById('patientCity').value.trim() || 'Pilibhit',
-      date: document.getElementById('opdDate').value || todayISO(),
+      date: dateVal,
       symptom: document.getElementById('symptom').value,
       visitType,
       fee,
@@ -437,6 +500,26 @@ const quickAddForm = document.getElementById('quickAddForm');
 if (quickAddForm) {
   quickAddForm.addEventListener('submit', (e) => {
     e.preventDefault();
+    const name = document.getElementById('qaName').value.trim();
+    const phone = document.getElementById('qaPhone').value.trim();
+
+    let hasError = false;
+    if (!isValidName(name)) {
+      setFieldError('qaName', 'errQaName', 'Valid name required (min 2 letters)');
+      hasError = true;
+    } else {
+      setFieldError('qaName', 'errQaName', '');
+    }
+
+    if (!isValidIndianPhone(phone)) {
+      setFieldError('qaPhone', 'errQaPhone', 'Valid 10-digit mobile required');
+      hasError = true;
+    } else {
+      setFieldError('qaPhone', 'errQaPhone', '');
+    }
+
+    if (hasError) return;
+
     const nextNum = getNextTokenNumber();
     const visitType = document.getElementById('qaVisitType')?.value || 'New Patient';
     const fee = visitType === 'Follow-up' ? 300 : 500;
@@ -444,8 +527,8 @@ if (quickAddForm) {
       id: 'RNCH-' + Math.floor(1000 + Math.random() * 9000),
       tokenNum: nextNum,
       token: `OPD-${nextNum}`,
-      name: document.getElementById('qaName').value.trim(),
-      phone: document.getElementById('qaPhone').value.trim(),
+      name,
+      phone,
       city: document.getElementById('qaCity')?.value.trim() || 'Pilibhit',
       visitType,
       symptom: 'OPD Consultation',
@@ -518,6 +601,9 @@ if (document.getElementById('tvClock')) {
 
 // Initialize
 const opdDateEl = document.getElementById('opdDate');
-if (opdDateEl) opdDateEl.value = todayISO();
+if (opdDateEl) {
+  opdDateEl.value = todayISO();
+  opdDateEl.min = todayISO();
+}
 setText('heroQueueDate', todayISO());
 syncAllDisplays();
