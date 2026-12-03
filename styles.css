@@ -1106,6 +1106,34 @@ section {
   color: var(--muted);
 }
 
+/* Location & Map */
+.location-grid {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 24px;
+  align-items: stretch;
+}
+
+.location-card {
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.map-frame {
+  width: 100%;
+  min-height: 320px;
+  height: 100%;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-sm);
+}
+
 /* Footer */
 footer {
   background: var(--navy);
@@ -1264,6 +1292,7 @@ footer {
   .booking-grid,
   .facilities-wrap,
   .doctor-panel,
+  .location-grid,
   .footer-grid {
     grid-template-columns: 1fr;
   }
