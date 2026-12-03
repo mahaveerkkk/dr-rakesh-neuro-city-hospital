@@ -1,6 +1,5 @@
-// Optional: Paste your Razorpay public Test Key ID ('rzp_test_...') below to open the real Razorpay Checkout popup.
-// NEVER put your Razorpay Key Secret in frontend code. Leave '' to use the built-in UPI QR Demo modal.
-const RAZORPAY_KEY_ID = '';
+// Reads RAZORPAY_KEY_ID from config.js (generated from GitHub Secrets on deploy, or local config.js).
+const RAZORPAY_KEY_ID = (window.RNCH_CONFIG && window.RNCH_CONFIG.RAZORPAY_KEY_ID) || '';
 
 const STORAGE_KEY = 'rnch_opd_queue_v1';
 const syncChannel = typeof BroadcastChannel !== 'undefined' ? new BroadcastChannel('rnch_opd_sync') : null;
