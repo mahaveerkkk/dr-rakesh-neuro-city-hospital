@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dr. Rakesh Neuro City Hospital | Neurosurgeon &amp; 24×7 Trauma Care, Pilibhit</title>
+  <meta name="description" content="Dr. Rakesh Neuro City Hospital (RNCH), Pilibhit — Dr. Rakesh Singh (MBBS, MS, DNBss — Ex-Max, B.L. Kapur &amp; GTB Hospital, Delhi). 24 Hours Emergency, Neuro ICU, Ventilator, EEG, EMG, NCV &amp; Online OPD Token Booking." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="patient">
+
+  <!-- Top 24x7 Emergency Strip -->
+  <div class="top-strip">
+    <div class="container top-strip-inner">
+      <div class="top-strip-left">
+        <span style="display:inline-flex;align-items:center;gap:8px;color:#2dd4bf;font-weight:700;">
+          <span class="pulse-dot"></span>
+          <span data-en="Open 24 Hours — Brain, Spine &amp; Neuro Trauma ICU" data-hi="24 घंटे खुला — ब्रेन, स्पाइन एवं न्यूरो ट्रॉमा ICU">Open 24 Hours — Brain, Spine &amp; Neuro Trauma ICU</span>
+        </span>
+        <span data-en="01, Madhotanda Rd, near Gahuniya Railway Crossing, Surbhi Colony, Pilibhit, UP 262001" data-hi="01, माधोटांडा रोड, गहुनिया रेलवे क्रॉसिंग के पास, सुरभि कॉलोनी, पीलीभीत, यूपी 262001">
+          01, Madhotanda Rd, near Gahuniya Railway Crossing, Surbhi Colony, Pilibhit, UP 262001
+        </span>
+      </div>
+      <div class="top-strip-right">
+        <a href="tel:8869883121" style="display:inline-flex;align-items:center;gap:6px;color:#22d3ee;font-weight:700;">
+          <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          8869883121
+        </a>
+        <a href="tel:8474913803" style="display:inline-flex;align-items:center;gap:6px;color:#ffffff;font-weight:700;">
+          8474913803
+        </a>
+        <a href="admin.html" style="color:#94a3b8;font-weight:600;" data-en="Staff Admin" data-hi="स्टाफ एडमिन">Staff Admin</a>
+        <a href="tv.html" style="color:#94a3b8;font-weight:600;" data-en="TV Display" data-hi="टीवी स्क्रीन">TV Display</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Header -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <img src="../../assets/rnch-logo.png" alt="Dr. Rakesh Neuro City Hospital Logo" />
+        <div class="brand-text">
+          <span class="brand-title" data-en="Dr. Rakesh Neuro City Hospital" data-hi="डॉ. राकेश न्यूरोसिटी हॉस्पिटल">Dr. Rakesh Neuro City Hospital</span>
+          <span class="brand-sub" data-en="Pilibhit's Advanced Brain &amp; Spine Center" data-hi="पीलीभीत का आधुनिक ब्रेन एवं स्पाइन सेंटर">Pilibhit's Advanced Brain &amp; Spine Center</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#booking" data-en="Book OPD" data-hi="OPD बुकिंग">Book OPD</a>
+        <a href="#treatments" data-en="Treatments" data-hi="उपचार">Treatments</a>
+        <a href="#diagnostics" data-en="Diagnostics &amp; ICU" data-hi="जांच व ICU">Diagnostics &amp; ICU</a>
+        <a href="#cases" data-en="Clinical Cases" data-hi="सफल केस">Clinical Cases</a>
+        <a href="#contact" data-en="Location" data-hi="पता व मैप">Location</a>
+      </nav>
+
+      <div class="nav-actions">
+        <div class="live-pill" title="Live OPD Token">
+          <span class="pulse-dot"></span>
+          <span data-en="Serving:" data-hi="वर्तमान:">Serving:</span>
+          <strong id="navCurrentToken">OPD-12</strong>
+        </div>
+
+        <div class="lang-toggle" role="group" aria-label="Language toggle">
+          <button type="button" class="lang-btn active" data-lang="en" onclick="RNCH.setLang('en')">EN</button>
+          <button type="button" class="lang-btn" data-lang="hi" onclick="RNCH.setLang('hi')">हिंदी</button>
+        </div>
+
+        <a href="#booking" class="btn btn-primary btn-sm" style="display:none;" id="navBookBtn" data-en="Book Token" data-hi="टोकन बुक करें">Book Token</a>
+
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu" onclick="RNCH.toggleMobileMenu()">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobileDrawer">
+      <a href="#booking" onclick="RNCH.toggleMobileMenu(false)" data-en="Book OPD &amp; Digital Receipt" data-hi="OPD बुकिंग व डिजिटल रसीद">Book OPD &amp; Digital Receipt</a>
+      <a href="#treatments" onclick="RNCH.toggleMobileMenu(false)" data-en="Brain &amp; Spine Treatments" data-hi="ब्रेन व स्पाइन उपचार">Brain &amp; Spine Treatments</a>
+      <a href="#diagnostics" onclick="RNCH.toggleMobileMenu(false)" data-en="EEG, EMG, NCV &amp; Neuro ICU" data-hi="EEG, EMG, NCV व न्यूरो ICU">EEG, EMG, NCV &amp; Neuro ICU</a>
+      <a href="#cases" onclick="RNCH.toggleMobileMenu(false)" data-en="Newspaper Clinical Cases" data-hi="अखबारों में प्रमुख केस">Newspaper Clinical Cases</a>
+      <a href="#contact" onclick="RNCH.toggleMobileMenu(false)" data-en="Address &amp; Google Map" data-hi="पता व गूगल मैप">Address &amp; Google Map</a>
+      <div style="display:flex;gap:12px;padding-top:6px;">
+        <a href="admin.html" style="border:none;color:#22d3ee;" data-en="Staff Admin" data-hi="स्टाफ एडमिन">Staff Admin</a>
+        <a href="tv.html" style="border:none;color:#2dd4bf;" data-en="TV Display" data-hi="टीवी स्क्रीन">TV Display</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section (Sleek Midnight Navy & Glassmorphic Cyan) -->
+  <section class="hero" id="top">
+    <div class="container hero-grid">
+      <div>
+        <span class="section-badge">
+          <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          <span data-en="24×7 Super-Specialty Neuro &amp; Trauma Center" data-hi="24×7 सुपर-स्पेशलिटी न्यूरो एवं ट्रॉमा सेंटर">24×7 Super-Specialty Neuro &amp; Trauma Center</span>
+        </span>
+
+        <h1 class="hero-title">
+          <span data-en="Precision Brain, Spine &amp;" data-hi="दिमाग, रीढ़ व नसों का">Precision Brain, Spine &amp;</span>
+          <span class="cyan-text" data-en="Neuro Trauma Care" data-hi="आधुनिक एवं विश्वसनीय उपचार">Neuro Trauma Care</span>
+        </h1>
+
+        <p class="hero-sub"
+           data-en="Led by Dr. Rakesh Singh (MBBS, MS, DNBss — Neurosurgeon, Ex-Max, B.L. Kapur &amp; GTB Hospital, Delhi). Track the live OPD queue from home, pay via UPI for an instant digital receipt, and collect your Parcha smoothly."
+           data-hi="डॉ. राकेश सिंह (MBBS, MS, DNBss — न्यूरोसर्जन, पूर्व मैक्स, बी.एल. कपूर व जीटीबी हॉस्पिटल, दिल्ली) द्वारा संचालित। घर बैठे लाइव OPD नंबर देखें, UPI से तुरंत डिजिटल रसीद पाएं और बिना इंतज़ार पर्चा प्राप्त करें।">
+          Led by Dr. Rakesh Singh (MBBS, MS, DNBss — Neurosurgeon, Ex-Max, B.L. Kapur &amp; GTB Hospital, Delhi). Track the live OPD queue from home, pay via UPI for an instant digital receipt, and collect your Parcha smoothly.
+        </p>
+
+        <div class="hero-cta-row">
+          <a href="#booking" class="btn btn-primary">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            <span data-en="Book OPD &amp; Get Token" data-hi="OPD बुक करें व टोकन पाएं">Book OPD &amp; Get Token</span>
+          </a>
+          <a href="tel:8869883121" class="btn btn-glass">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            <span data-en="24×7 Emergency: 8869883121" data-hi="24×7 इमरजेंसी: 8869883121">24×7 Emergency: 8869883121</span>
+          </a>
+        </div>
+
+        <div class="hero-metrics">
+          <div class="metric-glass">
+            <div class="metric-val">
+              <svg class="icon icon-sm" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              4.9 (70+)
+            </div>
+            <div class="metric-lbl" data-en="Google Patient Rating" data-hi="गूगल मरीज़ रेटिंग">Google Patient Rating</div>
+          </div>
+          <div class="metric-glass">
+            <div class="metric-val">
+              <svg class="icon icon-sm" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              4.8 (407+)
+            </div>
+            <div class="metric-lbl" data-en="Verified Reviews" data-hi="सत्यापित समीक्षाएं">Verified Reviews</div>
+          </div>
+          <div class="metric-glass">
+            <div class="metric-val">24 Hrs</div>
+            <div class="metric-lbl" data-en="ICU &amp; Ventilator" data-hi="ICU एवं वेंटिलेटर">ICU &amp; Ventilator</div>
+          </div>
+          <div class="metric-glass">
+            <div class="metric-val">EEG / EMG</div>
+            <div class="metric-lbl" data-en="NCV Neuro Lab" data-hi="NCV न्यूरो लैब">NCV Neuro Lab</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Glassmorphic Doctor + Live Token Card -->
+      <div class="hero-visual">
+        <div class="doctor-glass-card">
+          <div class="doctor-card-top">
+            <img src="../../assets/dr-rakesh-singh.png" alt="Dr. Rakesh Singh Neurosurgeon" class="doctor-avatar" />
+            <div class="doctor-meta">
+              <h2 data-en="Dr. Rakesh Singh" data-hi="डॉ. राकेश सिंह">Dr. Rakesh Singh</h2>
+              <div class="doctor-creds">MBBS, MS, DNBss — Neurosurgeon</div>
+              <div class="doctor-exp" data-en="Ex-Max, B.L. Kapur &amp; GTB Hospital, Delhi" data-hi="पूर्व न्यूरोसर्जन: मैक्स, बी.एल. कपूर एवं जीटीबी हॉस्पिटल, दिल्ली">
+                Ex-Max, B.L. Kapur &amp; GTB Hospital, Delhi
+              </div>
+            </div>
+          </div>
+
+          <div class="live-token-banner">
+            <div>
+              <div class="token-box-label" data-en="Now Serving" data-hi="वर्तमान टोकन">Now Serving</div>
+              <div class="token-box-val" id="heroNowServing">OPD-12</div>
+            </div>
+            <div>
+              <div class="token-box-label" data-en="Next Available" data-hi="अगला उपलब्ध">Next Available</div>
+              <div class="token-box-val teal" id="heroNextToken">OPD-16</div>
+            </div>
+          </div>
+
+          <div style="margin-top:14px;display:flex;align-items:center;justify-content:space-between;font-size:0.8rem;color:#cbd5e1;">
+            <span data-en="Live synced with Reception &amp; Waiting TV" data-hi="रिसेप्शन व वेटिंग टीवी से लाइव जुड़ा">Live synced with Reception &amp; Waiting TV</span>
+            <a href="#booking" style="color:#22d3ee;font-weight:700;" data-en="Reserve Now" data-hi="अभी बुक करें">Reserve Now</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Live OPD Queue & Online Booking Section (Clean White Reading Surface) -->
+  <section class="section-light" id="booking">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-badge" data-en="Smart OPD Queue" data-hi="स्मार्ट OPD कतार">Smart OPD Queue</span>
+        <h2 data-en="Book Your OPD Token &amp; Get Instant Digital Receipt" data-hi="ऑनलाइन OPD टोकन बुक करें और तुरंत डिजिटल रसीद पाएं">Book Your OPD Token &amp; Get Instant Digital Receipt</h2>
+        <p data-en="Check live consultation progress before leaving home. Complete UPI payment demo to receive your confirmed OPD token and downloadable digital receipt."
+           data-hi="घर से निकलने से पहले लाइव OPD नंबर देखें। UPI पेमेंट डेमो पूरा करके तुरंत कन्फर्म टोकन और डिजिटल रसीद प्राप्त करें।">
+          Check live consultation progress before leaving home. Complete UPI payment demo to receive your confirmed OPD token and downloadable digital receipt.
+        </p>
+      </div>
+
+      <div class="booking-grid">
+        <!-- Left: Live Queue Panel -->
+        <div class="queue-panel">
+          <div style="display:flex;align-items:center;justify-content:space-between;">
+            <strong style="font-size:1.05rem;display:inline-flex;align-items:center;gap:8px;">
+              <span class="pulse-dot"></span>
+              <span data-en="Live OPD Queue Status" data-hi="लाइव OPD कतार स्थिति">Live OPD Queue Status</span>
+            </strong>
+            <a href="tv.html" style="font-size:0.78rem;color:#22d3ee;font-weight:700;" data-en="Open TV View" data-hi="टीवी व्यू खोलें">Open TV View</a>
+          </div>
+
+          <div class="queue-now-card">
+            <div style="font-size:0.75rem;text-transform:uppercase;letter-spacing:0.08em;color:#94a3b8;font-weight:700;" data-en="Currently In Consultation" data-hi="वर्तमान परामर्श में">Currently In Consultation</div>
+            <div class="queue-now-token" id="panelNowServing">OPD-12</div>
+            <div id="panelPatientHint" style="font-size:0.86rem;color:#cbd5e1;">Next in line: OPD-13</div>
+          </div>
+
+          <div class="queue-stats-row">
+            <div class="queue-stat-box">
+              <strong id="panelWaitingCount">3</strong>
+              <span data-en="Waiting" data-hi="प्रतीक्षारत">Waiting</span>
+            </div>
+            <div class="queue-stat-box">
+              <strong id="panelEstWait">~15m</strong>
+              <span data-en="Est. Wait" data-hi="अनुमानित समय">Est. Wait</span>
+            </div>
+            <div class="queue-stat-box">
+              <strong id="panelNextAvailable">OPD-16</strong>
+              <span data-en="Your Token" data-hi="आपका टोकन">Your Token</span>
+            </div>
+          </div>
+
+          <div style="font-size:0.8rem;font-weight:700;color:#94a3b8;text-transform:uppercase;letter-spacing:0.05em;" data-en="Upcoming Tokens" data-hi="आगामी टोकन">Upcoming Tokens</div>
+          <div class="mini-queue-list" id="patientQueueList"></div>
+        </div>
+
+        <!-- Right: Online Booking Form with Strict Inline Validation -->
+        <div class="booking-card">
+          <h3 style="margin:0 0 6px;font-size:1.3rem;color:#061224;" data-en="Patient OPD Registration" data-hi="मरीज़ OPD पंजीकरण">Patient OPD Registration</h3>
+          <p style="margin:0 0 20px;font-size:0.88rem;color:#64748b;" data-en="All fields marked * are required for generating your Parcha &amp; Digital Receipt." data-hi="पर्चा व डिजिटल रसीद बनाने के लिए * चिह्नित सभी जानकारी आवश्यक है।">
+            All fields marked * are required for generating your Parcha &amp; Digital Receipt.
+          </p>
+
+          <form id="opdBookingForm" novalidate>
+            <div class="form-grid">
+              <div class="form-group full">
+                <label data-en="Visit Type &amp; Consultation Fee *" data-hi="विज़िट प्रकार एवं परामर्श शुल्क *">Visit Type &amp; Consultation Fee *</label>
+                <div class="visit-type-grid" id="visitTypeGroup">
+                  <label class="visit-option selected">
+                    <input type="radio" name="visitType" value="new" checked />
+                    <strong data-en="New Patient — ₹500" data-hi="नया मरीज़ — ₹500">New Patient — ₹500</strong>
+                    <span data-en="First-time neuro consultation" data-hi="प्रथम न्यूरो परामर्श">First-time neuro consultation</span>
+                  </label>
+                  <label class="visit-option">
+                    <input type="radio" name="visitType" value="followup" />
+                    <strong data-en="Follow-up — ₹300" data-hi="पुराना मरीज़ — ₹300">Follow-up — ₹300</strong>
+                    <span data-en="Review within 15 days" data-hi="15 दिनों के भीतर पुनः जांच">Review within 15 days</span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="patientName" data-en="Patient Full Name *" data-hi="मरीज़ का पूरा नाम *">Patient Full Name *</label>
+                <input type="text" id="patientName" class="form-control" placeholder="e.g. Rajesh Kumar Verma" autocomplete="name" />
+                <span class="error-text" id="err-patientName"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="patientPhone" data-en="10-Digit Mobile (WhatsApp) *" data-hi="10 अंकों का मोबाइल नंबर *">10-Digit Mobile (WhatsApp) *</label>
+                <input type="tel" id="patientPhone" class="form-control" maxlength="10" inputmode="numeric" placeholder="e.g. 9876543210" />
+                <span class="error-text" id="err-patientPhone"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="patientAge" data-en="Age (Years) *" data-hi="आयु (वर्ष) *">Age (Years) *</label>
+                <input type="number" id="patientAge" class="form-control" min="1" max="110" placeholder="e.g. 42" />
+                <span class="error-text" id="err-patientAge"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="patientGender" data-en="Gender *" data-hi="लिंग *">Gender *</label>
+                <select id="patientGender" class="form-control">
+                  <option value="">Select / चुनें</option>
+                  <option value="Male">Male / पुरुष</option>
+                  <option value="Female">Female / महिला</option>
+                  <option value="Other">Other / अन्य</option>
+                </select>
+                <span class="error-text" id="err-patientGender"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="opdDate" data-en="OPD Date *" data-hi="OPD दिनांक *">OPD Date *</label>
+                <input type="date" id="opdDate" class="form-control" />
+                <span class="error-text" id="err-opdDate"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="patientCity" data-en="City / Village" data-hi="शहर / गाँव">City / Village</label>
+                <input type="text" id="patientCity" class="form-control" placeholder="e.g. Pilibhit / Bisalpur" />
+                <span class="error-text" id="err-patientCity"></span>
+              </div>
+
+              <div class="form-group full">
+                <label for="patientSymptoms" data-en="Primary Symptoms / Concern *" data-hi="मुख्य समस्या / लक्षण *">Primary Symptoms / Concern *</label>
+                <textarea id="patientSymptoms" class="form-control" rows="2" placeholder="e.g. Severe headache, back pain, numbness, head injury, seizures"></textarea>
+                <span class="error-text" id="err-patientSymptoms"></span>
+              </div>
+
+              <div class="form-group full" style="margin-top:4px;">
+                <button type="submit" class="btn btn-primary" id="bookSubmitBtn" style="width:100%;">
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+                  <span id="bookSubmitLabel" data-en="Proceed to Pay ₹500 via UPI &amp; Generate Token" data-hi="₹500 UPI पेमेंट करें व टोकन पाएं">Proceed to Pay ₹500 via UPI &amp; Generate Token</span>
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Treatments Section (Clean White + Slate Muted) -->
+  <section class="section-muted" id="treatments">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-badge" data-en="Neurosurgery &amp; Neurology" data-hi="न्यूरोसर्जरी एवं न्यूरोलॉजी">Neurosurgery &amp; Neurology</span>
+        <h2 data-en="Specialized Brain, Spine &amp; Nerve Treatments" data-hi="दिमाग, रीढ़ की हड्डी और नसों का विशेषज्ञ उपचार">Specialized Brain, Spine &amp; Nerve Treatments</h2>
+        <p data-en="Comprehensive surgical and medical management for acute trauma, chronic spine disorders, and neurological conditions."
+           data-hi="सिर की चोट, रीढ़ की हड्डी के रोग और जटिल न्यूरोलॉजिकल समस्याओं का संपूर्ण आधुनिक उपचार।">
+          Comprehensive surgical and medical management for acute trauma, chronic spine disorders, and neurological conditions.
+        </p>
+      </div>
+
+      <div class="cards-grid-3">
+        <article class="neuro-card">
+          <div class="card-icon-box">
+            <svg class="icon icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a7 7 0 0 0-7 7c0 2.38 1.19 4.47 3 5.74V17a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2v-2.26c1.81-1.27 3-3.36 3-5.74a7 7 0 0 0-7-7z"/><line x1="9" y1="22" x2="15" y2="22"/></svg>
+          </div>
+          <h3 data-en="Head Injury &amp; Brain Trauma" data-hi="सिर की चोट एवं ब्रेन ट्रॉमा">Head Injury &amp; Brain Trauma</h3>
+          <p data-en="24×7 emergency craniotomy, EDH/SDH clot evacuation, skull fracture repair, and neuro-trauma resuscitation."
+             data-hi="24×7 इमरजेंसी ब्रेन सर्जरी, क्लॉट निकालना, हेड इंजरी व रोड एक्सीडेंट ट्रॉमा केयर।">
+            24×7 emergency craniotomy, EDH/SDH clot evacuation, skull fracture repair, and neuro-trauma resuscitation.
+          </p>
+        </article>
+
+        <article class="neuro-card">
+          <div class="card-icon-box">
+            <svg class="icon icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20"/><path d="M8 6h8"/><path d="M7 10h10"/><path d="M8 14h8"/><path d="M9 18h6"/></svg>
+          </div>
+          <h3 data-en="Spine, Slip Disc &amp; Sciatica" data-hi="रीढ़ की हड्डी, स्लिप डिस्क व साइटिका">Spine, Slip Disc &amp; Sciatica</h3>
+          <p data-en="Microscopic discectomy, cervical &amp; lumbar spine fixation, spinal trauma decompression, and back pain care."
+             data-hi="माइक्रोस्कोपिक स्लिप डिस्क सर्जरी, कमर व गर्दन दर्द, साइटिका व स्पाइन फिक्सेशन।">
+            Microscopic discectomy, cervical &amp; lumbar spine fixation, spinal trauma decompression, and back pain care.
+          </p>
+        </article>
+
+        <article class="neuro-card">
+          <div class="card-icon-box">
+            <svg class="icon icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 3"/></svg>
+          </div>
+          <h3 data-en="Brain Stroke &amp; Hemorrhage" data-hi="लकवा (स्ट्रोक) व ब्रेन हेमरेज">Brain Stroke &amp; Hemorrhage</h3>
+          <p data-en="Rapid stroke stabilization, intracranial hemorrhage surgery, paralysis rehabilitation, and neuro-ICU monitoring."
+             data-hi="लकवा, ब्रेन हेमरेज का त्वरित इलाज, सर्जरी व गहन न्यूरो-ICU देखभाल।">
+            Rapid stroke stabilization, intracranial hemorrhage surgery, paralysis rehabilitation, and neuro-ICU monitoring.
+          </p>
+        </article>
+
+        <article class="neuro-card">
+          <div class="card-icon-box">
+            <svg class="icon icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+          </div>
+          <h3 data-en="Epilepsy, Migraine &amp; Seizures" data-hi="मिर्गी, माइग्रेन व सिरदर्द">Epilepsy, Migraine &amp; Seizures</h3>
+          <p data-en="Evidence-based seizure control, chronic migraine management, vertigo evaluation, and digital EEG correlation."
+             data-hi="मिर्गी के दौरे, पुराने सिरदर्द, माइग्रेन व चक्कर का सटीक EEG आधारित उपचार।">
+            Evidence-based seizure control, chronic migraine management, vertigo evaluation, and digital EEG correlation.
+          </p>
+        </article>
+
+        <article class="neuro-card">
+          <div class="card-icon-box">
+            <svg class="icon icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a9 9 0 1 0 9 9"/><path d="M12 7v5l4 2"/></svg>
+          </div>
+          <h3 data-en="Brain &amp; Spinal Tumors" data-hi="ब्रेन व स्पाइनल ट्यूमर सर्जरी">Brain &amp; Spinal Tumors</h3>
+          <p data-en="Microsurgical tumor excision, hydrocephalus VP shunt surgery, and pediatric neurosurgical care."
+             data-hi="माइक्रोसर्जरी द्वारा ब्रेन व रीढ़ की गांठ (ट्यूमर) निकालना और VP शंट सर्जरी।">
+            Microsurgical tumor excision, hydrocephalus VP shunt surgery, and pediatric neurosurgical care.
+          </p>
+        </article>
+
+        <article class="neuro-card">
+          <div class="card-icon-box">
+            <svg class="icon icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/><path d="M12 12v9"/><path d="m8 17 4 4 4-4"/></svg>
+          </div>
+          <h3 data-en="Nerve Compression &amp; Neuropathy" data-hi="नस दबना व न्यूरोपैथी">Nerve Compression &amp; Neuropathy</h3>
+          <p data-en="Carpal tunnel release, peripheral nerve repair, diabetic neuropathy, and NCV/EMG guided nerve diagnostics."
+             data-hi="हाथ-पैर सुन्न होना, नसों की कमजोरी, कार्पल टनल व NCV/EMG आधारित इलाज।">
+            Carpal tunnel release, peripheral nerve repair, diabetic neuropathy, and NCV/EMG guided nerve diagnostics.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Neuro Diagnostics & ICU (Dark Midnight Navy Accent Section) -->
+  <section class="dark-section" id="diagnostics">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-badge" data-en="In-House Neuro Lab &amp; Critical Care" data-hi="इन-हाउस न्यूरो लैब एवं क्रिटिकल केयर">In-House Neuro Lab &amp; Critical Care</span>
+        <h2 data-en="Advanced Neuro Diagnostics, ICU &amp; Ventilator" data-hi="आधुनिक न्यूरो जांच (EEG, EMG, NCV), ICU और वेंटिलेटर">Advanced Neuro Diagnostics, ICU &amp; Ventilator</h2>
+        <p data-en="Precision neurophysiology diagnostics and 24-hour life-support ICU under one roof in Pilibhit."
+           data-hi="पीलीभीत में एक ही छत के नीचे सटीक न्यूरो जांच और 24 घंटे वेंटिलेटर युक्त न्यूरो ICU सुविधा।">
+          Precision neurophysiology diagnostics and 24-hour life-support ICU under one roof in Pilibhit.
+        </p>
+      </div>
+
+      <div class="cards-grid-3">
+        <div class="glass-card-dark">
+          <div style="color:#22d3ee;font-family:var(--font-display);font-weight:700;font-size:1.35rem;margin-bottom:6px;">EEG</div>
+          <h3 data-en="Digital Electroencephalography" data-hi="डिजिटल EEG जांच">Digital Electroencephalography</h3>
+          <p data-en="Brain wave mapping for epilepsy, seizures, blackout episodes, and coma assessment."
+             data-hi="मिर्गी, दौरे, बेहोशी और दिमागी तरंगों की सटीक डिजिटल जांच।">
+            Brain wave mapping for epilepsy, seizures, blackout episodes, and coma assessment.
+          </p>
+        </div>
+
+        <div class="glass-card-dark">
+          <div style="color:#2dd4bf;font-family:var(--font-display);font-weight:700;font-size:1.35rem;margin-bottom:6px;">EMG &amp; NCV</div>
+          <h3 data-en="Electromyography &amp; Nerve Conduction" data-hi="EMG एवं NCV नस जांच">Electromyography &amp; Nerve Conduction</h3>
+          <p data-en="Detailed nerve &amp; muscle electrical conduction study for slip disc, sciatica, and neuropathy."
+             data-hi="साइटिका, स्लिप डिस्क, झुनझुनी व नसों की कमजोरी की विस्तृत जांच।">
+            Detailed nerve &amp; muscle electrical conduction study for slip disc, sciatica, and neuropathy.
+          </p>
+        </div>
+
+        <div class="glass-card-dark">
+          <div style="color:#22d3ee;font-family:var(--font-display);font-weight:700;font-size:1.35rem;margin-bottom:6px;">ICU &amp; Ventilator</div>
+          <h3 data-en="24×7 Neuro Critical Care" data-hi="24×7 न्यूरो क्रिटिकल केयर">24×7 Neuro Critical Care</h3>
+          <p data-en="Multi-para monitoring, invasive/non-invasive ventilators, and round-the-clock trauma nursing."
+             data-hi="मल्टी-पैरा मॉनिटर, आधुनिक वेंटिलेटर और 24 घंटे प्रशिक्षित ट्रॉमा नर्सिंग स्टाफ।">
+            Multi-para monitoring, invasive/non-invasive ventilators, and round-the-clock trauma nursing.
+          </p>
+        </div>
+      </div>
+
+      <div class="facility-showcase">
+        <div class="showcase-img-card">
+          <img src="../../assets/neuro-icu.jpg" alt="Neuro ICU and Ventilator Unit at RNCH Pilibhit" />
+          <div class="showcase-caption">
+            <strong data-en="Dedicated Neuro ICU &amp; Ventilator Bay" data-hi="समर्पित न्यूरो ICU एवं वेंटिलेटर यूनिट">Dedicated Neuro ICU &amp; Ventilator Bay</strong>
+            <span data-en="24-hour critical monitoring for head injury, stroke &amp; post-op recovery" data-hi="हेड इंजरी, स्ट्रोक और ऑपरेशन के बाद 24 घंटे गहन निगरानी">24-hour critical monitoring for head injury, stroke &amp; post-op recovery</span>
+          </div>
+        </div>
+        <div class="showcase-img-card">
+          <img src="../../assets/brain-spine-3d.jpg" alt="3D Brain and Spine Neurosurgical Precision" />
+          <div class="showcase-caption">
+            <strong data-en="Microsurgical Brain &amp; Spine Precision" data-hi="माइक्रोसर्जिकल ब्रेन एवं स्पाइन केयर">Microsurgical Brain &amp; Spine Precision</strong>
+            <span data-en="Evidence-based surgical planning by Delhi-trained Neurosurgeon Dr. Rakesh Singh" data-hi="दिल्ली से प्रशिक्षित न्यूरोसर्जन डॉ. राकेश सिंह द्वारा सटीक सर्जिकल प्लानिंग">Evidence-based surgical planning by Delhi-trained Neurosurgeon Dr. Rakesh Singh</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Newspaper Cases Section (Clean White) -->
+  <section class="section-light" id="cases">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-badge" data-en="Published Clinical Milestones" data-hi="अखबारों में प्रकाशित सफलताएं">Published Clinical Milestones</span>
+        <h2 data-en="Complex Surgeries Featured in Regional Newspapers" data-hi="क्षेत्रीय समाचार पत्रों में प्रमुख जटिल न्यूरो केस">Complex Surgeries Featured in Regional Newspapers</h2>
+        <p data-en="Life-saving brain and spine procedures performed in Pilibhit, eliminating the need for risky long-distance transfers."
+           data-hi="पीलीभीत में ही किए गए जीवनरक्षक ब्रेन व स्पाइन ऑपरेशन, जिससे मरीजों को बाहर ले जाने की जरूरत नहीं पड़ी।">
+          Life-saving brain and spine procedures performed in Pilibhit, eliminating the need for risky long-distance transfers.
+        </p>
+      </div>
+
+      <div class="cards-grid-3">
+        <article class="case-card">
+          <span class="case-tag" data-en="Emergency Brain Clot" data-hi="इमरजेंसी ब्रेन क्लॉट">Emergency Brain Clot</span>
+          <h3 style="margin:0 0 8px;font-size:1.08rem;" data-en="Severe Road Accident Head Trauma Saved" data-hi="सड़क दुर्घटना में गंभीर हेड इंजरी से जीवन रक्षा">Severe Road Accident Head Trauma Saved</h3>
+          <p style="margin:0;color:#475569;font-size:0.9rem;" data-en="Critical patient with large intracranial hematoma operated within the golden hour at RNCH Pilibhit, achieving full neurological recovery."
+             data-hi="गंभीर रूप से घायल मरीज़ के दिमाग का बड़ा क्लॉट गोल्डन ऑवर में ऑपरेशन कर निकाला गया और मरीज़ पूरी तरह स्वस्थ हुआ।">
+            Critical patient with large intracranial hematoma operated within the golden hour at RNCH Pilibhit, achieving full neurological recovery.
+          </p>
+        </article>
+
+        <article class="case-card">
+          <span class="case-tag" data-en="Spine Decompression" data-hi="स्पाइन डीकम्प्रेशन">Spine Decompression</span>
+          <h3 style="margin:0 0 8px;font-size:1.08rem;" data-en="Paralyzed Spine Fracture Patient Walked Again" data-hi="रीढ़ की हड्डी टूटने से बेजान मरीज़ फिर से चला">Paralyzed Spine Fracture Patient Walked Again</h3>
+          <p style="margin:0;color:#475569;font-size:0.9rem;" data-en="Complex lumbar spinal fixation and cord decompression restored lower limb mobility in a trauma victim."
+             data-hi="जटिल स्पाइनल फिक्सेशन और नस के दबाव को हटाने के बाद मरीज़ के पैरों की ताकत वापस आई।">
+            Complex lumbar spinal fixation and cord decompression restored lower limb mobility in a trauma victim.
+          </p>
+        </article>
+
+        <article class="case-card">
+          <span class="case-tag" data-en="Brain Tumor" data-hi="ब्रेन ट्यूमर">Brain Tumor</span>
+          <h3 style="margin:0 0 8px;font-size:1.08rem;" data-en="Successful Microsurgical Tumor Excision" data-hi="माइक्रोसर्जरी द्वारा ब्रेन ट्यूमर का सफल ऑपरेशन">Successful Microsurgical Tumor Excision</h3>
+          <p style="margin:0;color:#475569;font-size:0.9rem;" data-en="Deep-seated brain tumor safely removed with preservation of speech and motor functions, featured in local press."
+             data-hi="बिना किसी न्यूरोलॉजिकल नुकसान के दिमाग की जटिल गांठ को सफलतापूर्वक निकाला गया।">
+            Deep-seated brain tumor safely removed with preservation of speech and motor functions, featured in local press.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Location, Contact & Google Map -->
+  <section class="section-muted" id="contact">
+    <div class="container">
+      <div class="contact-grid">
+        <div>
+          <span class="section-badge" data-en="Visit Us 24×7" data-hi="24×7 संपर्क एवं पता">Visit Us 24×7</span>
+          <h2 style="margin:12px 0 12px;" data-en="Dr. Rakesh Neuro City Hospital, Pilibhit" data-hi="डॉ. राकेश न्यूरोसिटी हॉस्पिटल, पीलीभीत">Dr. Rakesh Neuro City Hospital, Pilibhit</h2>
+          <p style="color:#475569;margin-bottom:22px;" data-en="Conveniently located near Gahuniya Railway Crossing for rapid emergency and OPD access."
+             data-hi="इमरजेंसी व OPD के लिए गहुनिया रेलवे क्रॉसिंग के पास सुगम स्थान।">
+            Conveniently located near Gahuniya Railway Crossing for rapid emergency and OPD access.
+          </p>
+
+          <div style="display:flex;flex-direction:column;gap:14px;">
+            <div class="neuro-card" style="padding:16px 18px;">
+              <strong style="display:block;font-size:0.84rem;color:#0891b2;margin-bottom:4px;" data-en="Hospital Address" data-hi="हॉस्पिटल का पता">Hospital Address</strong>
+              <span style="font-size:0.95rem;font-weight:600;color:#0f172a;">
+                01, Madhotanda Rd, near Gahuniya Railway Crossing, Surbhi Colony, Pilibhit, UP 262001
+              </span>
+            </div>
+
+            <div class="neuro-card" style="padding:16px 18px;">
+              <strong style="display:block;font-size:0.84rem;color:#0891b2;margin-bottom:4px;" data-en="24×7 Helpline &amp; Appointments" data-hi="24×7 हेल्पलाइन एवं अपॉइंटमेंट">24×7 Helpline &amp; Appointments</strong>
+              <div style="display:flex;flex-wrap:wrap;gap:16px;font-weight:700;font-size:1rem;">
+                <a href="tel:8869883121" style="color:#061224;">8869883121</a>
+                <a href="tel:8474913803" style="color:#061224;">8474913803</a>
+                <a href="mailto:rks0283@gmail.com" style="color:#0891b2;">rks0283@gmail.com</a>
+              </div>
+            </div>
+
+            <div class="neuro-card" style="padding:16px 18px;">
+              <strong style="display:block;font-size:0.84rem;color:#0891b2;margin-bottom:4px;" data-en="Hours &amp; Patient Trust" data-hi="समय एवं मरीज़ विश्वास">Hours &amp; Patient Trust</strong>
+              <span style="font-size:0.93rem;font-weight:600;" data-en="Open 24 Hours (Emergency &amp; ICU) | 4.9★ (70+) &amp; 4.8★ (407+) Reviews" data-hi="24 घंटे खुला (इमरजेंसी व ICU) | 4.9★ (70+) एवं 4.8★ (407+) रेटिंग">
+                Open 24 Hours (Emergency &amp; ICU) | 4.9★ (70+) &amp; 4.8★ (407+) Reviews
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <iframe
+            class="map-frame"
+            title="Dr. Rakesh Neuro City Hospital Pilibhit Location Map"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            src="https://maps.google.com/maps?q=28.625266,79.822047&z=16&output=embed">
+          </iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <div class="brand" style="margin-bottom:12px;">
+          <img src="../../assets/rnch-logo.png" alt="RNCH Logo" />
+          <div class="brand-text">
+            <span class="brand-title">Dr. Rakesh Neuro City Hospital</span>
+            <span class="brand-sub">डॉ. राकेश न्यूरोसिटी हॉस्पिटल, पीलीभीत</span>
+          </div>
+        </div>
+        <p style="font-size:0.88rem;color:#94a3b8;max-width:380px;">
+          Dr. Rakesh Singh (MBBS, MS, DNBss — Neurosurgeon, Ex-Max, B.L. Kapur &amp; GTB Hospital, Delhi). 24 Hours Brain, Spine, Stroke &amp; Trauma Care.
+        </p>
+      </div>
+
+      <div>
+        <h4 style="color:#ffffff;margin:0 0 10px;" data-en="Quick Links" data-hi="त्वरित लिंक">Quick Links</h4>
+        <div style="display:flex;flex-direction:column;gap:8px;font-size:0.88rem;">
+          <a href="#booking" data-en="Book OPD Token" data-hi="OPD टोकन बुक करें">Book OPD Token</a>
+          <a href="#treatments" data-en="Neuro Treatments" data-hi="न्यूरो उपचार">Neuro Treatments</a>
+          <a href="#diagnostics" data-en="EEG / EMG / NCV / ICU" data-hi="EEG / EMG / NCV / ICU">EEG / EMG / NCV / ICU</a>
+          <a href="admin.html" data-en="Reception Admin Panel" data-hi="रिसेप्शन एडमिन पैनल">Reception Admin Panel</a>
+          <a href="tv.html" data-en="Waiting Room TV Display" data-hi="वेटिंग रूम टीवी स्क्रीन">Waiting Room TV Display</a>
+        </div>
+      </div>
+
+      <div>
+        <h4 style="color:#ffffff;margin:0 0 10px;" data-en="Emergency &amp; Contact" data-hi="इमरजेंसी व संपर्क">Emergency &amp; Contact</h4>
+        <p style="font-size:0.88rem;margin:0 0 6px;">01, Madhotanda Rd, near Gahuniya Railway Crossing, Surbhi Colony, Pilibhit, UP 262001</p>
+        <p style="font-size:0.88rem;margin:0 0 6px;color:#22d3ee;font-weight:700;">8869883121 | 8474913803</p>
+        <p style="font-size:0.86rem;margin:0;">rks0283@gmail.com</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Sticky Mobile Bottom Bar -->
+  <div class="mobile-sticky-bar">
+    <div class="mobile-sticky-token">
+      <span data-en="Now Serving" data-hi="वर्तमान">Now Serving</span>
+      <strong id="mobileBarToken">OPD-12</strong>
+    </div>
+    <a href="tel:8869883121" class="btn btn-glass btn-sm" style="padding:8px 12px;">
+      <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      <span data-en="Call" data-hi="कॉल">Call</span>
+    </a>
+    <a href="#booking" class="btn btn-primary btn-sm" data-en="Book OPD" data-hi="OPD बुक करें">Book OPD</a>
+  </div>
+
+  <!-- UPI Demo Payment Modal -->
+  <div class="modal-backdrop" id="upiModal" role="dialog" aria-modal="true" aria-labelledby="payModalTitle">
+    <div class="modal-card">
+      <button type="button" class="modal-close" aria-label="Close" onclick="RNCH.closeModal('upiModal')">
+        <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+
+      <span class="section-badge" data-en="UPI Demo Gateway" data-hi="UPI डेमो पेमेंट">UPI Demo Gateway</span>
+      <h3 id="payModalTitle" style="margin:10px 0 4px;font-size:1.3rem;">Pay OPD Fee: ₹500</h3>
+      <p id="payModalSummary" style="margin:0;font-size:0.86rem;color:#475569;"></p>
+
+      <div class="upi-qr-box">
+        <svg width="116" height="116" viewBox="0 0 120 120" style="margin:0 auto 10px;display:block;background:#fff;padding:8px;border-radius:10px;border:1px solid #cbd5e1;" aria-label="Demo UPI QR Code">
+          <rect x="8" y="8" width="32" height="32" fill="none" stroke="#061224" stroke-width="6"/>
+          <rect x="18" y="18" width="12" height="12" fill="#06b6d4"/>
+          <rect x="80" y="8" width="32" height="32" fill="none" stroke="#061224" stroke-width="6"/>
+          <rect x="90" y="18" width="12" height="12" fill="#06b6d4"/>
+          <rect x="8" y="80" width="32" height="32" fill="none" stroke="#061224" stroke-width="6"/>
+          <rect x="18" y="90" width="12" height="12" fill="#06b6d4"/>
+          <rect x="52" y="12" width="10" height="10" fill="#061224"/>
+          <rect x="52" y="30" width="16" height="10" fill="#061224"/>
+          <rect x="12" y="52" width="14" height="14" fill="#061224"/>
+          <rect x="34" y="52" width="14" height="14" fill="#06b6d4"/>
+          <rect x="56" y="52" width="18" height="18" fill="#061224"/>
+          <rect x="84" y="52" width="24" height="12" fill="#061224"/>
+          <rect x="52" y="82" width="16" height="12" fill="#061224"/>
+          <rect x="76" y="76" width="32" height="32" fill="#061224"/>
+          <rect x="84" y="84" width="16" height="16" fill="#14b8a6"/>
+        </svg>
+        <div style="font-size:0.82rem;font-weight:700;color:#061224;">UPI ID: <span style="color:#0891b2;">rnch.pilibhit@upi</span></div>
+        <div style="font-size:0.75rem;color:#64748b;" data-en="Simulated instant UPI verification for demo" data-hi="डेमो के लिए त्वरित UPI सत्यापन">Simulated instant UPI verification for demo</div>
+      </div>
+
+      <div style="font-size:0.8rem;font-weight:700;color:#475569;" data-en="Select UPI App" data-hi="UPI ऐप चुनें">Select UPI App</div>
+      <div class="upi-apps" id="upiAppsGroup">
+        <button type="button" class="upi-chip active" onclick="RNCH.selectUpiApp(this, 'GPay')">GPay</button>
+        <button type="button" class="upi-chip" onclick="RNCH.selectUpiApp(this, 'PhonePe')">PhonePe</button>
+        <button type="button" class="upi-chip" onclick="RNCH.selectUpiApp(this, 'Paytm')">Paytm</button>
+        <button type="button" class="upi-chip" onclick="RNCH.selectUpiApp(this, 'BHIM')">BHIM</button>
+      </div>
+
+      <button type="button" class="btn btn-primary" style="width:100%;" onclick="RNCH.confirmDemoUpiPayment()">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg>
+        <span data-en="Complete UPI Payment &amp; Get Receipt" data-hi="UPI पेमेंट पूरा करें व रसीद पाएं">Complete UPI Payment &amp; Get Receipt</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Instant Digital Receipt Modal -->
+  <div class="modal-backdrop" id="receiptModal" role="dialog" aria-modal="true" aria-labelledby="receiptTitle">
+    <div class="modal-card print-area">
+      <button type="button" class="modal-close no-print" aria-label="Close" onclick="RNCH.closeModal('receiptModal')">
+        <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px;">
+        <img src="../../assets/rnch-logo.png" alt="RNCH" style="width:42px;height:42px;border-radius:10px;" />
+        <div>
+          <h3 id="receiptTitle" style="margin:0;font-size:1.1rem;color:#061224;">Dr. Rakesh Neuro City Hospital</h3>
+          <div style="font-size:0.76rem;color:#64748b;">01, Madhotanda Rd, Pilibhit | 8869883121</div>
+        </div>
+      </div>
+
+      <div class="receipt-box">
+        <div class="receipt-token-hero">
+          <span style="font-size:0.74rem;text-transform:uppercase;letter-spacing:0.08em;color:#94a3b8;" data-en="Confirmed OPD Token" data-hi="कन्फर्म OPD टोकन">Confirmed OPD Token</span>
+          <strong id="recToken">OPD-16</strong>
+          <span style="font-size:0.78rem;color:#2dd4bf;" id="recStatusBadge">PAID VIA UPI</span>
+        </div>
+
+        <div class="receipt-row"><span data-en="Patient Name" data-hi="मरीज़ का नाम">Patient Name</span><strong id="recName">—</strong></div>
+        <div class="receipt-row"><span data-en="Mobile" data-hi="मोबाइल">Mobile</span><strong id="recPhone">—</strong></div>
+        <div class="receipt-row"><span data-en="Age / Gender" data-hi="आयु / लिंग">Age / Gender</span><strong id="recAgeGender">—</strong></div>
+        <div class="receipt-row"><span data-en="Visit Type" data-hi="विज़िट प्रकार">Visit Type</span><strong id="recVisit">—</strong></div>
+        <div class="receipt-row"><span data-en="OPD Date" data-hi="OPD दिनांक">OPD Date</span><strong id="recDate">—</strong></div>
+        <div class="receipt-row"><span data-en="Fee Paid" data-hi="भुगतान शुल्क">Fee Paid</span><strong id="recFee">₹500</strong></div>
+        <div class="receipt-row"><span data-en="Transaction Ref" data-hi="ट्रांजेक्शन आईडी">Transaction Ref</span><strong id="recTxn">—</strong></div>
+      </div>
+
+      <p style="font-size:0.8rem;color:#475569;margin:12px 0 16px;" data-en="Show this digital receipt at Reception to collect your printed OPD Parcha." data-hi="रिसेप्शन पर यह डिजिटल रसीद दिखाकर सीधे अपना OPD पर्चा प्राप्त करें।">
+        Show this digital receipt at Reception to collect your printed OPD Parcha.
+      </p>
+
+      <div class="no-print" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+        <button type="button" class="btn btn-outline" onclick="window.print()">
+          <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+          <span data-en="Print Receipt" data-hi="प्रिंट करें">Print Receipt</span>
+        </button>
+        <a id="recWhatsappLink" href="#" target="_blank" rel="noopener" class="btn btn-primary">
+          <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+          <span data-en="WhatsApp" data-hi="व्हाट्सएप">WhatsApp</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

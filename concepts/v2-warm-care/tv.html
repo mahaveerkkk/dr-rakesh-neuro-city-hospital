@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Waiting Room TV — Dr. Rakesh Neuro City Hospital</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="tv-body" data-page="tv">
+
+  <header class="tv-header">
+    <div class="brand">
+      <img src="../../assets/rnch-logo.png" alt="RNCH Logo" class="brand-logo" />
+      <div class="brand-text">
+        <span class="brand-name" data-i18n="hospital_name">Dr. Rakesh Neuro City Hospital</span>
+        <span class="brand-sub">Dr. Rakesh Singh (MBBS, MS, DNBss — Neurosurgeon)</span>
+      </div>
+    </div>
+
+    <div style="display: flex; align-items: center; gap: 18px;">
+      <div class="lang-toggle" role="group" aria-label="Language switch">
+        <button type="button" class="lang-btn active" data-lang="en">EN</button>
+        <button type="button" class="lang-btn" data-lang="hi">हिंदी</button>
+      </div>
+      <div class="tv-clock-box">
+        <div class="tv-time" id="tvClockTime">--:--:--</div>
+        <div class="tv-date" id="tvClockDate">Loading...</div>
+      </div>
+    </div>
+  </header>
+
+  <main class="tv-main">
+    <!-- Now Serving -->
+    <section class="tv-serving-card" aria-live="polite">
+      <div>
+        <div class="tv-serving-label">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <span data-i18n="tv_now_serving">Now Serving in Consultation Room</span>
+        </div>
+        <div class="tv-token-huge" id="tvServingToken">--</div>
+        <div class="tv-patient-name" id="tvServingName">Waiting for next patient</div>
+        <div class="tv-room-note" id="tvServingConcern">Please keep your previous CT/MRI/EEG reports ready.</div>
+      </div>
+
+      <div style="margin-top: 24px; padding-top: 18px; border-top: 1px solid rgba(255,255,255,0.2); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+        <span style="font-size: 0.92rem; color: #d1fae5;" data-i18n="tv_doctor_room">Chamber 1 — Dr. Rakesh Singh</span>
+        <span style="font-size: 0.92rem; font-weight: 700;" id="tvWaitingCount">0 Waiting</span>
+      </div>
+    </section>
+
+    <!-- Upcoming Tokens -->
+    <section class="tv-upcoming-card">
+      <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px;">
+        <h2 style="font-size: 1.35rem;" data-i18n="tv_upcoming">Upcoming Tokens</h2>
+        <span class="trust-pill sage" data-i18n="tv_please_wait">Please be seated comfortably</span>
+      </div>
+
+      <div class="tv-upcoming-list" id="tvUpcomingList"></div>
+    </section>
+  </main>
+
+  <footer class="tv-footer">
+    <span data-i18n="tv_footer_note">24x7 Emergency, Neuro ICU, Ventilator, EEG, EMG &amp; NCV — Open 24 Hours</span>
+    <span>Helpline: 8869883121 / 8474913803</span>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

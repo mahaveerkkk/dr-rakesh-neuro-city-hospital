@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Waiting Room TV Display | Dr. Rakesh Neuro City Hospital (RNCH)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="tv-body">
+
+  <header class="tv-header">
+    <div class="tv-brand">
+      <img src="../../assets/rnch-logo.png" alt="RNCH Logo" class="tv-logo" />
+      <div>
+        <div style="font-size:1.35rem; font-weight:800; line-height:1.2;">
+          Dr. Rakesh Neuro City Hospital | डॉ. राकेश न्यूरोसिटी हॉस्पिटल
+        </div>
+        <div style="font-size:0.95rem; color:#93c5fd; font-weight:600;">
+          Dr. Rakesh Singh (MBBS, MS, DNBss — Neurosurgeon) | Open 24 Hours
+        </div>
+      </div>
+    </div>
+
+    <div style="display:flex; align-items:center; gap:18px;">
+      <div class="lang-toggle" style="background:#0f172a; border-color:#334155;">
+        <button type="button" class="lang-btn active" data-lang-btn="en" style="color:#cbd5e1;">EN</button>
+        <button type="button" class="lang-btn" data-lang-btn="hi" style="color:#cbd5e1;">हिंदी</button>
+      </div>
+      <div class="tv-clock-box">
+        <div id="tvClock" class="tv-time">--:--:--</div>
+        <div id="tvDate" class="tv-date">--</div>
+      </div>
+    </div>
+  </header>
+
+  <main class="tv-main">
+    <!-- Now Serving Spotlight -->
+    <section class="tv-serving-card" aria-live="polite">
+      <div class="tv-serving-label" data-i18n="tvNowServing">NOW SERVING / अभी अंदर हैं</div>
+      <div id="tvServingToken" class="tv-serving-token">--</div>
+      <div id="tvServingName" class="tv-serving-name">Ready for Next Patient</div>
+      <div id="tvServingMeta" class="tv-serving-meta">Dr. Rakesh Singh (Neurosurgeon)</div>
+    </section>
+
+    <!-- Next in Queue -->
+    <section class="tv-queue-panel" aria-live="polite">
+      <div class="tv-queue-title">
+        <span data-i18n="tvNextQueue">NEXT IN QUEUE / अगला नंबर</span>
+        <span id="tvWaitCount" style="font-size:0.95rem; background:#0f172a; padding:6px 14px; border-radius:999px; border:1px solid #334155; color:#ffffff;">0 Waiting</span>
+      </div>
+      <div id="tvQueueList" class="tv-queue-list"></div>
+    </section>
+  </main>
+
+  <footer class="tv-footer">
+    <div style="display:flex; align-items:center; gap:10px;">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+      </svg>
+      <span data-i18n="tvEmergencyBar">24x7 Neuro &amp; Trauma Emergency: 8869883121, 8474913803 | Dr. Rakesh Neuro City Hospital, Pilibhit</span>
+    </div>
+    <div>01, Madhotanda Rd, near Gahuniya Railway Crossing, Pilibhit</div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

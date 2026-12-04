@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reception &amp; OPD Admin — Dr. Rakesh Neuro City Hospital</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="admin">
+
+  <!-- Header -->
+  <header class="site-header no-print">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <img src="../../assets/rnch-logo.png" alt="RNCH Logo" class="brand-logo" />
+        <div class="brand-text">
+          <span class="brand-name" data-i18n="admin_brand">RNCH Reception &amp; OPD Desk</span>
+          <span class="brand-sub" data-i18n="hospital_name">Dr. Rakesh Neuro City Hospital</span>
+        </div>
+      </a>
+
+      <div class="header-actions">
+        <div class="lang-toggle" role="group" aria-label="Language switch">
+          <button type="button" class="lang-btn active" data-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-lang="hi">हिंदी</button>
+        </div>
+        <a href="tv.html" target="_blank" class="btn btn-soft btn-sm">
+          <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+          <span data-i18n="nav_tv">Waiting Room TV</span>
+        </a>
+        <a href="index.html" class="btn btn-secondary btn-sm" data-i18n="nav_patient_site">Patient Website</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="admin-shell no-print">
+    <div class="container">
+      <div class="admin-topbar">
+        <div>
+          <h1 style="font-size: 1.65rem;" data-i18n="admin_title">OPD Queue &amp; Patient Desk</h1>
+          <p style="font-size: 0.9rem; color: var(--navy-muted);" data-i18n="admin_sub">
+            Live synchronized with Patient Booking &amp; Waiting Room TV Display.
+          </p>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+          <button type="button" class="btn btn-primary" id="btnCallNext">
+            <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            <span data-i18n="btn_call_next">Call Next</span>
+          </button>
+          <button type="button" class="btn btn-soft" id="btnOpenWalkin">
+            <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            <span data-i18n="btn_add_walkin">Add Call / Walk-in</span>
+          </button>
+          <button type="button" class="btn btn-secondary btn-sm" id="btnResetDemo" data-i18n="btn_reset_demo">Reset Demo</button>
+        </div>
+      </div>
+
+      <!-- KPI Cards -->
+      <section class="kpi-grid" aria-label="Queue Metrics">
+        <div class="kpi-card">
+          <div class="kpi-label" data-i18n="kpi_total">Total Tokens</div>
+          <div class="kpi-value" id="kpiTotal">0</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label" data-i18n="kpi_waiting">Waiting</div>
+          <div class="kpi-value" id="kpiWaiting">0</div>
+        </div>
+        <div class="kpi-card highlight">
+          <div class="kpi-label" data-i18n="kpi_serving">Now Serving</div>
+          <div class="kpi-value" id="kpiServing">--</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label" data-i18n="kpi_done">Completed</div>
+          <div class="kpi-value" id="kpiDone">0</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label" data-i18n="kpi_paid">Paid / Collection</div>
+          <div class="kpi-value" id="kpiPaid">INR 0</div>
+        </div>
+      </section>
+
+      <!-- Filters & Search -->
+      <section class="admin-toolbar" aria-label="Search and Filters">
+        <div class="admin-filters">
+          <input type="search" id="filterSearch" class="form-control" placeholder="Search name, phone, token..." />
+          <input type="date" id="filterDate" class="form-control" aria-label="Filter by date" />
+          <select id="filterStatus" class="form-control" aria-label="Filter by status">
+            <option value="all" data-i18n="flt_all_status">All Statuses</option>
+            <option value="waiting" data-i18n="st_waiting">Waiting</option>
+            <option value="serving" data-i18n="st_serving">Now Serving</option>
+            <option value="done" data-i18n="st_done">Done</option>
+          </select>
+          <select id="filterPayment" class="form-control" aria-label="Filter by payment">
+            <option value="all" data-i18n="flt_all_pay">All Payments</option>
+            <option value="Paid" data-i18n="st_paid">Paid</option>
+            <option value="Unpaid" data-i18n="st_unpaid">Unpaid</option>
+          </select>
+          <select id="filterSource" class="form-control" aria-label="Filter by source">
+            <option value="all" data-i18n="flt_all_src">All Sources</option>
+            <option value="Online">Online</option>
+            <option value="Walk-in">Walk-in</option>
+            <option value="Phone Call">Phone Call</option>
+          </select>
+        </div>
+      </section>
+
+      <!-- Queue Table -->
+      <section class="admin-table-wrap" aria-label="OPD Queue Table">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th data-i18n="th_token">Token</th>
+              <th data-i18n="th_patient">Patient</th>
+              <th data-i18n="th_concern">Concern &amp; Slot</th>
+              <th data-i18n="th_source">Source</th>
+              <th data-i18n="th_payment">Payment</th>
+              <th data-i18n="th_status">Status</th>
+              <th data-i18n="th_actions">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="adminQueueBody"></tbody>
+        </table>
+      </section>
+    </div>
+  </main>
+
+  <!-- Add Walk-in / Phone Call Modal -->
+  <div class="modal-backdrop no-print" id="walkinModal" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="walkinModalTitle">
+      <div class="modal-header">
+        <h3 id="walkinModalTitle" data-i18n="walkin_title">Add Walk-in / Phone Call Patient</h3>
+        <button type="button" class="modal-close" id="closeWalkinModal" aria-label="Close">
+          <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <form id="walkinForm" novalidate>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="wName" class="form-label" data-i18n="lbl_name">Patient Full Name *</label>
+            <input type="text" id="wName" class="form-control" required />
+            <span class="field-error" id="errWName"></span>
+          </div>
+          <div class="form-group">
+            <label for="wPhone" class="form-label" data-i18n="lbl_phone">10-Digit Mobile Number *</label>
+            <input type="tel" id="wPhone" class="form-control" maxlength="10" required />
+            <span class="field-error" id="errWPhone"></span>
+          </div>
+          <div class="form-grid form-grid-2">
+            <div class="form-group">
+              <label for="wSource" class="form-label" data-i18n="th_source">Source</label>
+              <select id="wSource" class="form-control">
+                <option value="Walk-in">Walk-in</option>
+                <option value="Phone Call">Phone Call</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="wPaid" class="form-label" data-i18n="th_payment">Payment</label>
+              <select id="wPaid" class="form-control">
+                <option value="Paid">Paid (INR 500)</option>
+                <option value="Unpaid">Unpaid</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="wConcern" class="form-label" data-i18n="lbl_concern">Primary Concern</label>
+            <select id="wConcern" class="form-control">
+              <option value="Brain Hemorrhage / Stroke">Brain Hemorrhage / Stroke</option>
+              <option value="Head Injury & Trauma">Head Injury &amp; Trauma</option>
+              <option value="Spine / Back / Neck Pain">Spine / Back / Neck Pain</option>
+              <option value="Migraine / Headache">Migraine / Headache</option>
+              <option value="Epilepsy / Seizures">Epilepsy / Seizures</option>
+              <option value="General Neuro Consultation">General Neuro Consultation</option>
+            </select>
+          </div>
+        </div>
+        <div style="display: flex; gap: 10px; margin-top: 20px;">
+          <button type="button" class="btn btn-secondary" style="flex: 1;" id="cancelWalkinBtn" data-i18n="btn_cancel">Cancel</button>
+          <button type="submit" class="btn btn-primary" style="flex: 1.4;" data-i18n="btn_issue_token">Issue Token</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Printable OPD Parcha Container -->
+  <section id="parchaPrintArea" class="container" style="display: none; padding: 24px 0;"></section>
+
+  <script src="app.js"></script>
+</body>
+</html>

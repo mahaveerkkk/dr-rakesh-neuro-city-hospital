@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RNCH Waiting Room Display | Live OPD Queue</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="tv-body">
+
+  <!-- Header -->
+  <header class="tv-header">
+    <div style="display:flex;align-items:center;gap:14px;">
+      <img src="../../assets/rnch-logo.png" alt="RNCH Logo" style="width:48px;height:48px;border-radius:10px;background:#ffffff;padding:3px;object-fit:contain;" />
+      <div>
+        <div style="font-family:var(--font-serif);font-size:1.35rem;font-weight:700;color:#ffffff;">Dr. Rakesh Neuro City Hospital</div>
+        <div style="font-size:0.88rem;color:#94a3b8;">डॉ. राकेश न्यूरोसिटी हॉस्पिटल — पीलीभीत | Live OPD Token Display</div>
+      </div>
+    </div>
+
+    <div class="tv-clock">
+      <div class="tv-time" id="tvClockTime">--:--:--</div>
+      <div class="tv-date" id="tvClockDate">--</div>
+    </div>
+  </header>
+
+  <!-- Main Queue Grid -->
+  <main class="tv-main">
+    <!-- Now Serving -->
+    <section class="tv-serving-panel" aria-label="Now Serving">
+      <div class="tv-serving-label">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        Now Serving / वर्तमान टोकन
+      </div>
+      <div class="tv-token-huge" id="tvServingToken">OPD-02</div>
+      <h1 class="tv-patient-huge" id="tvServingName">Mahendra Pal Singh</h1>
+      <p style="font-size:1.1rem;color:var(--slate-600);margin:0;font-weight:600;" id="tvServingMeta">
+        Cabin 01 — Dr. Rakesh Singh
+      </p>
+    </section>
+
+    <!-- Upcoming Tokens -->
+    <section class="tv-upcoming-panel" aria-label="Upcoming Tokens">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
+        <div>
+          <div style="font-size:0.8rem;text-transform:uppercase;letter-spacing:0.08em;color:#5eead4;font-weight:700;">Up Next / अगला नंबर</div>
+          <h2 style="font-family:var(--font-serif);font-size:1.45rem;margin:4px 0 0;color:#ffffff;">Upcoming Tokens</h2>
+        </div>
+        <span class="badge badge-serving" id="tvWaitingCount">0 Waiting</span>
+      </div>
+
+      <div class="tv-upcoming-list" id="tvUpcomingList">
+        <!-- Populated by app.js -->
+      </div>
+    </section>
+  </main>
+
+  <!-- Dr. Rakesh Singh Bottom Strip -->
+  <footer class="tv-doctor-strip">
+    <div class="tv-doc-info">
+      <img src="../../assets/dr-rakesh-singh.png" alt="Dr. Rakesh Singh" class="tv-doc-avatar" />
+      <div>
+        <div style="font-weight:700;font-size:1rem;color:#ffffff;">Dr. Rakesh Singh — MBBS, MS, DNBss (Neurosurgeon)</div>
+        <div style="font-size:0.82rem;color:#cbd5e1;">Former Neurosurgeon at Max, B.L. Kapur &amp; GTB Hospital, Delhi</div>
+      </div>
+    </div>
+
+    <div style="display:flex;flex-wrap:wrap;gap:18px;align-items:center;font-size:0.9rem;">
+      <span style="color:#5eead4;font-weight:700;">24x7 Emergency &amp; Neuro ICU</span>
+      <span style="color:#ffffff;font-weight:600;">Helpline: 8869883121, 8474913803</span>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

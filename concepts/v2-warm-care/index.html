@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dr. Rakesh Neuro City Hospital | Neurosurgeon &amp; 24x7 Trauma Care, Pilibhit</title>
+  <meta name="description" content="Dr. Rakesh Neuro City Hospital (RNCH), Pilibhit — 24x7 Brain, Spine, Stroke &amp; Trauma Care led by Dr. Rakesh Singh (MBBS, MS, DNBss — Ex-Max, B.L. Kapur &amp; GTB Hospital, Delhi)." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="patient">
+
+  <!-- Top Trust Strip -->
+  <div class="top-strip no-print">
+    <div class="container top-strip-inner">
+      <div class="top-strip-left">
+        <span class="top-strip-item">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <strong data-i18n="strip_open">Open 24 Hours — Emergency &amp; Neuro ICU</strong>
+        </span>
+        <span class="top-strip-item">
+          <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <span data-i18n="strip_address">01, Madhotanda Rd, near Gahuniya Railway Crossing, Pilibhit</span>
+        </span>
+      </div>
+      <div class="top-strip-right">
+        <a href="tel:+918869883121" class="top-strip-item">
+          <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          <strong>8869883121</strong>
+        </a>
+        <a href="tel:+918474913803" class="top-strip-item">
+          <strong>8474913803</strong>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Header -->
+  <header class="site-header no-print">
+    <div class="container header-inner">
+      <a href="#top" class="brand">
+        <img src="../../assets/rnch-logo.png" alt="Dr. Rakesh Neuro City Hospital Logo" class="brand-logo" />
+        <div class="brand-text">
+          <span class="brand-name" data-i18n="hospital_name">Dr. Rakesh Neuro City Hospital</span>
+          <span class="brand-sub" data-i18n="hospital_sub">Brain, Spine &amp; Neuro-Trauma Centre, Pilibhit</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#treatments" data-i18n="nav_treatments">Treatments</a>
+        <a href="#facilities" data-i18n="nav_facilities">ICU &amp; Facilities</a>
+        <a href="#stories" data-i18n="nav_stories">Life-Saving Stories</a>
+        <a href="#book-opd" data-i18n="nav_book">Book OPD</a>
+        <a href="#location" data-i18n="nav_location">Location</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="lang-toggle" role="group" aria-label="Language switch">
+          <button type="button" class="lang-btn active" data-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-lang="hi">हिंदी</button>
+        </div>
+        <a href="#book-opd" class="btn btn-primary btn-sm header-book-btn">
+          <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          <span data-i18n="btn_book_opd">Book OPD</span>
+        </a>
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle menu" aria-expanded="false">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="mobile-nav-drawer" id="mobileNavDrawer">
+      <a href="#treatments" data-i18n="nav_treatments">Treatments</a>
+      <a href="#facilities" data-i18n="nav_facilities">ICU &amp; Facilities</a>
+      <a href="#stories" data-i18n="nav_stories">Life-Saving Stories</a>
+      <a href="#book-opd" data-i18n="nav_book">Book OPD</a>
+      <a href="#location" data-i18n="nav_location">Location</a>
+      <a href="tv.html" data-i18n="nav_tv">Waiting Room TV</a>
+      <a href="admin.html" data-i18n="nav_admin">Staff Panel</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-badges">
+            <span class="trust-pill sage">
+              <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+              <span data-i18n="hero_badge_delhi">Delhi-Trained Neurosurgeon in Pilibhit</span>
+            </span>
+            <span class="trust-pill">
+              <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              <span data-i18n="hero_badge_247">Open 24 Hours</span>
+            </span>
+          </div>
+
+          <h1 class="hero-title" data-i18n-html="hero_title">
+            Compassionate, <span class="accent">Life-Saving Brain &amp; Spine Care</span> Close to Home.
+          </h1>
+          <p class="hero-desc" data-i18n="hero_desc">
+            When every minute matters for stroke, head injury, or spine pain, families in Pilibhit and nearby districts trust Dr. Rakesh Singh for honest guidance, calm surgical precision, and round-the-clock Neuro ICU support.
+          </p>
+
+          <div class="hero-cta-group">
+            <a href="#book-opd" class="btn btn-primary">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              <span data-i18n="hero_cta_book">Book OPD Appointment</span>
+            </a>
+            <a href="tel:+918869883121" class="btn btn-emergency">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              <span data-i18n="hero_cta_emergency">24x7 Emergency: 8869883121</span>
+            </a>
+            <a href="https://wa.me/918869883121?text=Hello%20Dr.%20Rakesh%20Neuro%20City%20Hospital%2C%20I%20would%20like%20to%20enquire%20about%20OPD." target="_blank" rel="noopener" class="btn btn-secondary">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+              <span data-i18n="hero_cta_whatsapp">WhatsApp Desk</span>
+            </a>
+          </div>
+
+          <div class="hero-trust-row">
+            <div class="hero-stat">
+              <div class="hero-stat-value">
+                <svg class="icon icon-sm" viewBox="0 0 24 24" fill="#d97706" stroke="#d97706" stroke-width="1.5" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <span>4.9 / 5</span>
+              </div>
+              <span class="hero-stat-label" data-i18n="stat_reviews_1">70+ Verified Patient Reviews</span>
+            </div>
+            <div class="hero-stat">
+              <div class="hero-stat-value">
+                <svg class="icon icon-sm" viewBox="0 0 24 24" fill="#d97706" stroke="#d97706" stroke-width="1.5" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <span>4.8 / 5</span>
+              </div>
+              <span class="hero-stat-label" data-i18n="stat_reviews_2">407+ Community Ratings</span>
+            </div>
+            <div class="hero-stat">
+              <div class="hero-stat-value">
+                <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.2" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+                <span data-i18n="stat_247_val">24x7 ICU</span>
+              </div>
+              <span class="hero-stat-label" data-i18n="stat_247_lbl">Ventilator &amp; Trauma Ready</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Doctor Spotlight Card -->
+        <aside class="doctor-card" aria-label="Chief Neurosurgeon Profile">
+          <div class="doctor-card-top">
+            <div class="doctor-photo-wrap">
+              <img src="../../assets/dr-rakesh-singh.png" alt="Dr. Rakesh Singh — Neurosurgeon" />
+            </div>
+            <div class="doctor-meta">
+              <h2>Dr. Rakesh Singh</h2>
+              <div class="doctor-degrees">MBBS, MS, DNBss — Neurosurgeon</div>
+              <div class="doctor-exp" data-i18n="doc_ex">Ex-Max, B.L. Kapur &amp; GTB Hospital, Delhi</div>
+            </div>
+          </div>
+
+          <div class="doctor-credentials-list">
+            <div class="cred-item">
+              <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              <span data-i18n="cred_1">Senior Neurosurgery training from premier Delhi centres (Max, B.L. Kapur &amp; GTB Hospital)</span>
+            </div>
+            <div class="cred-item">
+              <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              <span data-i18n="cred_2">Specialist in Brain Hemorrhage, Stroke, Trauma, Spine &amp; Nerve Disorders</span>
+            </div>
+            <div class="cred-item">
+              <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              <span data-i18n="cred_3">Transparent counselling — surgery recommended only when truly needed</span>
+            </div>
+          </div>
+
+          <div class="doctor-card-footer">
+            <div class="live-token-chip" id="heroLiveToken">
+              <span class="pulse-dot" aria-hidden="true"></span>
+              <span data-i18n="live_token_loading">Checking live OPD queue...</span>
+            </div>
+            <a href="tv.html" class="btn btn-soft btn-xs" data-i18n="btn_view_tv">Live TV Screen</a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Treatments Section -->
+    <section id="treatments" class="section">
+      <div class="container">
+        <div class="section-header centered">
+          <span class="section-eyebrow" data-i18n="treat_eyebrow">Specialized Neuro &amp; Spine Care</span>
+          <h2 class="section-title" data-i18n="treat_title">Conditions We Treat With Care &amp; Precision</h2>
+          <p class="section-subtitle" data-i18n="treat_sub">
+            From sudden neurological emergencies to chronic back, neck, or migraine relief — complete diagnosis and treatment under one roof.
+          </p>
+        </div>
+
+        <div class="treatments-grid">
+          <article class="care-card">
+            <div class="care-card-head">
+              <div class="care-icon-box">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a7 7 0 0 0-7 7c0 2.38 1.19 4.47 3 5.74V17a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2v-2.26c1.81-1.27 3-3.36 3-5.74a7 7 0 0 0-7-7z"/><path d="M9 21h6"/></svg>
+              </div>
+              <h3 data-i18n="t_hemorrhage">Brain Hemorrhage</h3>
+            </div>
+            <p data-i18n="t_hemorrhage_desc">Rapid clot evacuation, blood pressure stabilization, and 24x7 Neuro ICU monitoring for life-saving recovery.</p>
+            <span class="care-card-tag" data-i18n="tag_emergency">24x7 Emergency Priority</span>
+          </article>
+
+          <article class="care-card">
+            <div class="care-card-head">
+              <div class="care-icon-box">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+              </div>
+              <h3 data-i18n="t_stroke">Stroke &amp; Paralysis</h3>
+            </div>
+            <p data-i18n="t_stroke_desc">Golden-hour stroke evaluation, paralysis management, and structured neuro-rehabilitation planning.</p>
+            <span class="care-card-tag" data-i18n="tag_golden_hour">Golden-Hour Care</span>
+          </article>
+
+          <article class="care-card">
+            <div class="care-card-head">
+              <div class="care-icon-box">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              </div>
+              <h3 data-i18n="t_trauma">Head Injury &amp; Trauma</h3>
+            </div>
+            <p data-i18n="t_trauma_desc">Immediate emergency neurosurgery and ventilator support for road accidents, falls, and skull fractures.</p>
+            <span class="care-card-tag" data-i18n="tag_trauma">Trauma &amp; Ventilator ICU</span>
+          </article>
+
+          <article class="care-card">
+            <div class="care-card-head">
+              <div class="care-icon-box">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="2" x2="12" y2="22"/><path d="M8 6h8"/><path d="M7 10h10"/><path d="M7 14h10"/><path d="M8 18h8"/></svg>
+              </div>
+              <h3 data-i18n="t_spine">Spine, Back &amp; Neck Pain</h3>
+            </div>
+            <p data-i18n="t_spine_desc">Slip disc, sciatica, cervical spondylosis, and minimally invasive spine procedures with gentle recovery.</p>
+            <span class="care-card-tag" data-i18n="tag_spine">Slip Disc &amp; Sciatica</span>
+          </article>
+
+          <article class="care-card">
+            <div class="care-card-head">
+              <div class="care-icon-box">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v8"/><path d="M8 12h8"/></svg>
+              </div>
+              <h3 data-i18n="t_spinetb">Spine TB &amp; Fracture</h3>
+            </div>
+            <p data-i18n="t_spinetb_desc">Specialized spinal tuberculosis decompression, stabilization, and complex vertebral fracture repair.</p>
+            <span class="care-card-tag" data-i18n="tag_stabilization">Spine Stabilization</span>
+          </article>
+
+          <article class="care-card">
+            <div class="care-card-head">
+              <div class="care-icon-box">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+              </div>
+              <h3 data-i18n="t_migraine">Migraine &amp; Epilepsy</h3>
+            </div>
+            <p data-i18n="t_migraine_desc">Accurate EEG-guided seizure control, chronic headache relief, and nerve conduction (NCV/EMG) evaluation.</p>
+            <span class="care-card-tag" data-i18n="tag_diagnostics">EEG, EMG &amp; NCV Clinic</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Facilities & Neuro ICU -->
+    <section id="facilities" class="section section-warm">
+      <div class="container facilities-split">
+        <div class="facility-photo-card">
+          <img src="../../assets/neuro-icu.jpg" alt="24x7 Neuro ICU and Ventilator Unit at Dr. Rakesh Neuro City Hospital" />
+          <div class="facility-photo-caption">
+            <div>
+              <strong data-i18n="icu_caption_title">Dedicated Neuro ICU &amp; Trauma Bay</strong>
+              <div data-i18n="icu_caption_sub">Continuous multipara monitoring &amp; ventilator support</div>
+            </div>
+            <span class="trust-pill sage" data-i18n="badge_247_short">24x7</span>
+          </div>
+        </div>
+
+        <div>
+          <span class="section-eyebrow" data-i18n="fac_eyebrow">Hospital Infrastructure</span>
+          <h2 class="section-title" data-i18n="fac_title">Equipped for Critical Care &amp; Accurate Diagnostics</h2>
+          <p class="section-subtitle" style="margin-bottom: 22px;" data-i18n="fac_sub">
+            Patients no longer need to travel hours to Bareilly or Delhi in critical moments. Everything needed for emergency stabilization and neuro-diagnostics is right here in Pilibhit.
+          </p>
+
+          <div class="facilities-list">
+            <div class="facility-item">
+              <div class="care-icon-box">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+              </div>
+              <div>
+                <h4 data-i18n="fac_1">24x7 Emergency</h4>
+                <p data-i18n="fac_1_desc">Immediate triage for head trauma, stroke, and seizures day &amp; night.</p>
+              </div>
+            </div>
+
+            <div class="facility-item">
+              <div class="care-icon-box">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+              </div>
+              <div>
+                <h4 data-i18n="fac_2">ICU &amp; Ventilator</h4>
+                <p data-i18n="fac_2_desc">Advanced life-support beds with trained critical care nursing.</p>
+              </div>
+            </div>
+
+            <div class="facility-item">
+              <div class="care-icon-box">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+              </div>
+              <div>
+                <h4 data-i18n="fac_3">Digital EEG</h4>
+                <p data-i18n="fac_3_desc">Brainwave recording for epilepsy, fainting spells, and coma assessment.</p>
+              </div>
+            </div>
+
+            <div class="facility-item">
+              <div class="care-icon-box">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+              </div>
+              <div>
+                <h4 data-i18n="fac_4">EMG &amp; NCV Lab</h4>
+                <p data-i18n="fac_4_desc">Precision nerve &amp; muscle testing for tingling, weakness, and neuropathy.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Newspaper Life-Saving Stories -->
+    <section id="stories" class="section">
+      <div class="container">
+        <div class="section-header centered">
+          <span class="section-eyebrow" data-i18n="press_eyebrow">In The News — Real Outcomes</span>
+          <h2 class="section-title" data-i18n="press_title">Newspaper Life-Saving Stories</h2>
+          <p class="section-subtitle" data-i18n="press_sub">
+            Recognized across Pilibhit regional press for complex emergency brain and spine surgeries performed locally with successful recovery.
+          </p>
+        </div>
+
+        <div class="stories-grid">
+          <article class="press-card">
+            <div class="press-source-row">
+              <span class="press-badge">
+                <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8V6Z"/></svg>
+                <span data-i18n="press_1_src">Regional Press Feature</span>
+              </span>
+              <span>Pilibhit</span>
+            </div>
+            <h3 data-i18n="press_1_title">Critical Brain Hemorrhage Clot Removed in Midnight Emergency Surgery</h3>
+            <p data-i18n="press_1_desc">A 54-year-old patient arrived unconscious with massive intracranial bleed. Rapid craniotomy and Neuro ICU care by Dr. Rakesh Singh saved the patient without needing a risky transfer to Delhi.</p>
+            <div class="press-outcome">
+              <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              <span data-i18n="press_1_out">Discharged walking &amp; speaking normally</span>
+            </div>
+          </article>
+
+          <article class="press-card">
+            <div class="press-source-row">
+              <span class="press-badge">
+                <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8V6Z"/></svg>
+                <span data-i18n="press_2_src">Local Health Report</span>
+              </span>
+              <span>Pilibhit</span>
+            </div>
+            <h3 data-i18n="press_2_title">Accident Victim With Severe Head Trauma Recovers After Ventilator &amp; Surgery</h3>
+            <p data-i18n="press_2_desc">Following a highway collision near Pilibhit, a young rider suffered depressed skull fracture. Timely decompression and 5 days in RNCH Neuro ICU restored full consciousness.</p>
+            <div class="press-outcome">
+              <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              <span data-i18n="press_2_out">Full neurological recovery</span>
+            </div>
+          </article>
+
+          <article class="press-card">
+            <div class="press-source-row">
+              <span class="press-badge">
+                <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8V6Z"/></svg>
+                <span data-i18n="press_3_src">Spine Care Spotlight</span>
+              </span>
+              <span>Pilibhit</span>
+            </div>
+            <h3 data-i18n="press_3_title">Paralyzed Spine TB Patient Walks Again After Precision Decompression</h3>
+            <p data-i18n="press_3_desc">Bedridden for months due to spinal cord compression from Spine TB, the patient regained lower-limb strength within weeks of targeted spinal stabilization at RNCH.</p>
+            <div class="press-outcome">
+              <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              <span data-i18n="press_3_out">Regained independent mobility</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Guided 3-Step OPD Booking -->
+    <section id="book-opd" class="section section-warm">
+      <div class="container">
+        <div class="section-header centered">
+          <span class="section-eyebrow" data-i18n="book_eyebrow">Simple 3-Step Booking</span>
+          <h2 class="section-title" data-i18n="book_title">Book Your OPD Token Online</h2>
+          <p class="section-subtitle" data-i18n="book_sub">
+            Reserve your consultation slot in under a minute and receive an instant digital token synchronized with our reception desk.
+          </p>
+        </div>
+
+        <div class="booking-wrapper">
+          <aside class="booking-sidebar">
+            <div>
+              <h3 data-i18n="book_side_title">Gentle, Organized Care</h3>
+              <p data-i18n="book_side_desc">No long queues or confusion. Your token is immediately visible to our reception team and waiting room TV.</p>
+
+              <div class="booking-benefits">
+                <div class="booking-benefit">
+                  <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span data-i18n="book_ben_1">Instant Digital Token &amp; WhatsApp Receipt</span>
+                </div>
+                <div class="booking-benefit">
+                  <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span data-i18n="book_ben_2">Pay at Hospital Counter or via UPI Demo</span>
+                </div>
+                <div class="booking-benefit">
+                  <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span data-i18n="book_ben_3">Bring previous CT, MRI, or EEG reports if available</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="booking-fee-box">
+              <small data-i18n="book_fee_label">OPD Consultation Fee</small>
+              <strong>INR 500</strong>
+            </div>
+          </aside>
+
+          <div class="booking-main">
+            <!-- Stepper -->
+            <div class="stepper" role="tablist" aria-label="Booking steps">
+              <div class="step-pill active" data-step-indicator="1">
+                <span class="step-num">1</span>
+                <span class="step-label" data-i18n="step_1_lbl">Date &amp; Concern</span>
+              </div>
+              <div class="step-pill" data-step-indicator="2">
+                <span class="step-num">2</span>
+                <span class="step-label" data-i18n="step_2_lbl">Patient Details</span>
+              </div>
+              <div class="step-pill" data-step-indicator="3">
+                <span class="step-num">3</span>
+                <span class="step-label" data-i18n="step_3_lbl">Confirm &amp; Pay</span>
+              </div>
+            </div>
+
+            <form id="opdBookingForm" novalidate>
+              <!-- Step 1 -->
+              <div class="step-panel active" data-step="1">
+                <div class="form-grid form-grid-2">
+                  <div class="form-group">
+                    <label for="bookDate" class="form-label" data-i18n="lbl_date">Preferred Date *</label>
+                    <input type="date" id="bookDate" class="form-control" required />
+                    <span class="field-error" id="errBookDate"></span>
+                  </div>
+                  <div class="form-group">
+                    <label for="bookConcern" class="form-label" data-i18n="lbl_concern">Primary Concern *</label>
+                    <select id="bookConcern" class="form-control">
+                      <option value="Brain Hemorrhage / Stroke">Brain Hemorrhage / Stroke</option>
+                      <option value="Head Injury & Trauma">Head Injury &amp; Trauma</option>
+                      <option value="Spine / Back / Neck Pain">Spine / Back / Neck Pain</option>
+                      <option value="Spine TB / Fracture">Spine TB / Fracture</option>
+                      <option value="Migraine / Headache">Migraine / Headache</option>
+                      <option value="Epilepsy / Seizures">Epilepsy / Seizures</option>
+                      <option value="Paralysis / Nerve Weakness">Paralysis / Nerve Weakness</option>
+                      <option value="General Neuro Consultation">General Neuro Consultation</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="form-group" style="margin-top: 16px;">
+                  <span class="form-label" data-i18n="lbl_slot">Select Time Slot *</span>
+                  <div class="slot-chips" id="slotChips">
+                    <button type="button" class="slot-chip selected" data-slot="10:00 AM - 12:00 PM">10:00 AM - 12:00 PM</button>
+                    <button type="button" class="slot-chip" data-slot="12:00 PM - 02:00 PM">12:00 PM - 02:00 PM</button>
+                    <button type="button" class="slot-chip" data-slot="05:00 PM - 07:30 PM">05:00 PM - 07:30 PM</button>
+                  </div>
+                </div>
+
+                <div class="step-actions">
+                  <span></span>
+                  <button type="button" class="btn btn-primary" id="btnStep1Next">
+                    <span data-i18n="btn_next">Continue</span>
+                    <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Step 2 -->
+              <div class="step-panel" data-step="2">
+                <div class="form-grid form-grid-2">
+                  <div class="form-group">
+                    <label for="patientName" class="form-label" data-i18n="lbl_name">Patient Full Name *</label>
+                    <input type="text" id="patientName" class="form-control" placeholder="e.g., Ramesh Kumar" required />
+                    <span class="field-error" id="errPatientName"></span>
+                  </div>
+                  <div class="form-group">
+                    <label for="patientPhone" class="form-label" data-i18n="lbl_phone">10-Digit Mobile Number *</label>
+                    <input type="tel" id="patientPhone" class="form-control" placeholder="e.g., 9876543210" maxlength="10" required />
+                    <span class="field-error" id="errPatientPhone"></span>
+                  </div>
+                  <div class="form-group">
+                    <label for="patientAge" class="form-label" data-i18n="lbl_age">Age (Years)</label>
+                    <input type="number" id="patientAge" class="form-control" placeholder="e.g., 45" min="1" max="115" />
+                  </div>
+                  <div class="form-group">
+                    <label for="patientGender" class="form-label" data-i18n="lbl_gender">Gender</label>
+                    <select id="patientGender" class="form-control">
+                      <option value="Male">Male</option>
+                      <option value="Female">Female</option>
+                      <option value="Other">Other</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="step-actions">
+                  <button type="button" class="btn btn-secondary" id="btnStep2Back" data-i18n="btn_back">Back</button>
+                  <button type="button" class="btn btn-primary" id="btnStep2Next">
+                    <span data-i18n="btn_next">Continue</span>
+                    <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Step 3 -->
+              <div class="step-panel" data-step="3">
+                <div class="form-group" style="margin-bottom: 16px;">
+                  <span class="form-label" data-i18n="lbl_pay_mode">Choose Payment Method</span>
+                  <div class="payment-options">
+                    <button type="button" class="pay-option selected" data-pay="Pay at Hospital">
+                      <div class="pay-option-title">
+                        <span data-i18n="pay_counter">Pay at Hospital</span>
+                        <span class="trust-pill" style="padding: 2px 8px; font-size: 0.72rem;">INR 500</span>
+                      </div>
+                      <span class="pay-option-desc" data-i18n="pay_counter_desc">Book your token now and pay cash/UPI at the reception counter.</span>
+                    </button>
+
+                    <button type="button" class="pay-option" data-pay="UPI Online">
+                      <div class="pay-option-title">
+                        <span data-i18n="pay_upi">Pay via UPI (Demo)</span>
+                        <span class="trust-pill sage" style="padding: 2px 8px; font-size: 0.72rem;" data-i18n="pay_instant">Instant Paid</span>
+                      </div>
+                      <span class="pay-option-desc" data-i18n="pay_upi_desc">Complete instant UPI payment via our interactive UPI Demo modal.</span>
+                    </button>
+                  </div>
+                </div>
+
+                <div id="bookingSummaryBox" style="background: var(--bg-warm-tint); border: 1px solid var(--border-sand); border-radius: var(--radius-md); padding: 14px 16px; font-size: 0.88rem;"></div>
+
+                <div class="step-actions">
+                  <button type="button" class="btn btn-secondary" id="btnStep3Back" data-i18n="btn_back">Back</button>
+                  <button type="submit" class="btn btn-primary" id="btnConfirmBooking">
+                    <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg>
+                    <span data-i18n="btn_confirm_book">Confirm &amp; Generate Token</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Digital Receipt -->
+              <div class="step-panel" data-step="4" id="receiptPanel"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Location & Map -->
+    <section id="location" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow" data-i18n="loc_eyebrow">Visit Us in Pilibhit</span>
+          <h2 class="section-title" data-i18n="loc_title">Easy to Reach — Open 24 Hours</h2>
+          <p class="section-subtitle" data-i18n="loc_sub">
+            Located on Madhotanda Road near Gahuniya Railway Crossing, with quick ambulance access.
+          </p>
+        </div>
+
+        <div class="location-grid">
+          <div class="contact-card">
+            <div class="contact-row">
+              <div class="care-icon-box">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              </div>
+              <div>
+                <h4 data-i18n="loc_addr_lbl">Hospital Address</h4>
+                <p>01, Madhotanda Rd, near Gahuniya Railway Crossing, Surbhi Colony, Pilibhit, Uttar Pradesh 262001</p>
+              </div>
+            </div>
+
+            <div class="contact-row">
+              <div class="care-icon-box">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              </div>
+              <div>
+                <h4 data-i18n="loc_phone_lbl">24x7 Helpline &amp; Reception</h4>
+                <p>
+                  <a href="tel:+918869883121">+91 8869883121</a> &middot;
+                  <a href="tel:+918474913803">+91 8474913803</a>
+                </p>
+              </div>
+            </div>
+
+            <div class="contact-row">
+              <div class="care-icon-box">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              </div>
+              <div>
+                <h4 data-i18n="loc_email_lbl">Email</h4>
+                <p><a href="mailto:rks0283@gmail.com">rks0283@gmail.com</a></p>
+              </div>
+            </div>
+
+            <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px;">
+              <a href="https://maps.google.com/?q=28.625266,79.822047" target="_blank" rel="noopener" class="btn btn-primary btn-sm">
+                <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
+                <span data-i18n="btn_directions">Open in Google Maps</span>
+              </a>
+              <a href="admin.html" class="btn btn-secondary btn-sm" data-i18n="nav_admin">Staff Panel</a>
+              <a href="tv.html" class="btn btn-secondary btn-sm" data-i18n="nav_tv">Waiting Room TV</a>
+            </div>
+          </div>
+
+          <div class="map-frame-wrap">
+            <iframe
+              title="Dr. Rakesh Neuro City Hospital Location Map"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              src="https://maps.google.com/maps?q=28.625266,79.822047&z=16&output=embed">
+            </iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer no-print">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h3 data-i18n="hospital_name">Dr. Rakesh Neuro City Hospital</h3>
+          <p style="font-size: 0.88rem; color: #94a3b8;" data-i18n="footer_desc">
+            24x7 Brain, Spine, Stroke &amp; Trauma Care in Pilibhit led by Dr. Rakesh Singh (MBBS, MS, DNBss — Ex-Max, B.L. Kapur &amp; GTB Hospital, Delhi).
+          </p>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="footer_quick">Quick Links</h4>
+          <div class="footer-links">
+            <a href="#treatments" data-i18n="nav_treatments">Treatments</a>
+            <a href="#facilities" data-i18n="nav_facilities">ICU &amp; Facilities</a>
+            <a href="#stories" data-i18n="nav_stories">Life-Saving Stories</a>
+            <a href="#book-opd" data-i18n="nav_book">Book OPD</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="footer_screens">Hospital Systems</h4>
+          <div class="footer-links">
+            <a href="admin.html" data-i18n="nav_admin">Staff &amp; Reception Admin</a>
+            <a href="tv.html" data-i18n="nav_tv">Waiting Room TV Display</a>
+            <a href="tel:+918869883121">Emergency: +91 8869883121</a>
+            <a href="mailto:rks0283@gmail.com">rks0283@gmail.com</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Dr. Rakesh Neuro City Hospital, Pilibhit.</span>
+        <span>01, Madhotanda Rd, Surbhi Colony, Pilibhit, UP 262001</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Sticky Mobile Bottom Action Bar -->
+  <div class="mobile-bottom-bar no-print" role="navigation" aria-label="Quick mobile actions">
+    <a href="tel:+918869883121" class="mobile-bar-btn call">
+      <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      <span data-i18n="mob_call">Call 24x7</span>
+    </a>
+    <a href="https://wa.me/918869883121" target="_blank" rel="noopener" class="mobile-bar-btn whatsapp">
+      <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+      <span>WhatsApp</span>
+    </a>
+    <a href="#book-opd" class="mobile-bar-btn book">
+      <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      <span data-i18n="btn_book_opd">Book OPD</span>
+    </a>
+  </div>
+
+  <!-- UPI Demo Modal -->
+  <div class="modal-backdrop no-print" id="upiModal" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="upiModalTitle">
+      <div class="modal-header">
+        <h3 id="upiModalTitle" data-i18n="upi_title">UPI Payment (Demo)</h3>
+        <button type="button" class="modal-close" id="closeUpiModal" aria-label="Close">
+          <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="upi-qr-box">
+        <svg width="132" height="132" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+          <rect width="120" height="120" rx="10" fill="#ffffff" stroke="#e7e5e4" stroke-width="2"/>
+          <rect x="12" y="12" width="28" height="28" rx="4" stroke="#1e293b" stroke-width="5"/>
+          <rect x="20" y="20" width="12" height="12" fill="#059669"/>
+          <rect x="80" y="12" width="28" height="28" rx="4" stroke="#1e293b" stroke-width="5"/>
+          <rect x="88" y="20" width="12" height="12" fill="#059669"/>
+          <rect x="12" y="80" width="28" height="28" rx="4" stroke="#1e293b" stroke-width="5"/>
+          <rect x="20" y="88" width="12" height="12" fill="#059669"/>
+          <path d="M52 16h12v12H52zM52 40h16v12H52zM16 52h24v12H16zM56 64h20v12H56zM84 52h20v20H84zM52 88h16v16H52zM78 88h26v16H78z" fill="#1e293b"/>
+        </svg>
+        <div style="font-weight: 700; font-size: 1.05rem;">INR 500 — OPD Consultation</div>
+        <div style="font-size: 0.84rem; color: var(--navy-muted);">UPI ID: <strong>rnch.pilibhit@upi</strong></div>
+      </div>
+      <div style="display: flex; gap: 10px;">
+        <button type="button" class="btn btn-secondary" style="flex: 1;" id="cancelUpiDemo" data-i18n="btn_cancel">Cancel</button>
+        <button type="button" class="btn btn-primary" style="flex: 1.4;" id="simulateUpiSuccess" data-i18n="btn_sim_upi">Simulate UPI Paid</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RNCH Staff &amp; Reception Admin | Dr. Rakesh Neuro City Hospital</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="admin-body" data-page="admin">
+
+  <!-- Dark Sleek Admin Header -->
+  <header class="admin-header">
+    <div class="container" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;">
+      <div class="brand">
+        <img src="../../assets/rnch-logo.png" alt="RNCH Logo" />
+        <div class="brand-text">
+          <span class="brand-title" data-en="RNCH Reception &amp; Queue Command" data-hi="RNCH रिसेप्शन एवं कतार प्रबंधन">RNCH Reception &amp; Queue Command</span>
+          <span class="brand-sub" data-en="Dr. Rakesh Neuro City Hospital — Live Sync Active" data-hi="डॉ. राकेश न्यूरोसिटी हॉस्पिटल — लाइव सिंक सक्रिय">Dr. Rakesh Neuro City Hospital — Live Sync Active</span>
+        </div>
+      </div>
+
+      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;">
+        <button type="button" class="btn btn-primary btn-sm" onclick="RNCH.callNext()">
+          <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          <span data-en="Call Next" data-hi="अगला बुलाएं">Call Next</span>
+        </button>
+
+        <button type="button" class="btn btn-glass btn-sm" onclick="RNCH.openModal('walkinModal')">
+          <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          <span data-en="Add Call / Walk-in" data-hi="कॉल / वॉक-इन जोड़ें">Add Call / Walk-in</span>
+        </button>
+
+        <button type="button" class="btn btn-danger btn-sm" onclick="RNCH.resetDemo()">
+          <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+          <span data-en="Reset Demo" data-hi="रीसेट डेमो">Reset Demo</span>
+        </button>
+
+        <div class="lang-toggle">
+          <button type="button" class="lang-btn active" data-lang="en" onclick="RNCH.setLang('en')">EN</button>
+          <button type="button" class="lang-btn" data-lang="hi" onclick="RNCH.setLang('hi')">हिंदी</button>
+        </div>
+
+        <a href="tv.html" target="_blank" class="btn btn-glass btn-sm" data-en="TV Screen" data-hi="टीवी स्क्रीन">TV Screen</a>
+        <a href="index.html" class="btn btn-glass btn-sm" data-en="Patient Site" data-hi="वेबसाइट">Patient Site</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" style="padding-bottom:48px;">
+    <!-- KPIs -->
+    <section class="admin-kpi-grid" aria-label="Queue KPIs">
+      <div class="kpi-card">
+        <span data-en="Now Serving" data-hi="वर्तमान टोकन">Now Serving</span>
+        <strong id="kpiServing" style="color:#0891b2;">—</strong>
+      </div>
+      <div class="kpi-card">
+        <span data-en="Waiting" data-hi="प्रतीक्षारत">Waiting</span>
+        <strong id="kpiWaiting" style="color:#d97706;">0</strong>
+      </div>
+      <div class="kpi-card">
+        <span data-en="Completed" data-hi="पूर्ण">Completed</span>
+        <strong id="kpiDone" style="color:#059669;">0</strong>
+      </div>
+      <div class="kpi-card">
+        <span data-en="Total Patients" data-hi="कुल मरीज़">Total Patients</span>
+        <strong id="kpiTotal">0</strong>
+      </div>
+      <div class="kpi-card">
+        <span data-en="Paid / Unpaid" data-hi="भुगतान / बाकी">Paid / Unpaid</span>
+        <strong id="kpiPaidRatio">0 / 0</strong>
+      </div>
+      <div class="kpi-card">
+        <span data-en="Collected Fee" data-hi="कुल संग्रह">Collected Fee</span>
+        <strong id="kpiRevenue" style="color:#0d9488;">₹0</strong>
+      </div>
+    </section>
+
+    <!-- Search + Filters -->
+    <section class="admin-toolbar" aria-label="Filters">
+      <div class="form-group">
+        <label for="adminSearch" data-en="Search Token, Name, Phone" data-hi="टोकन, नाम, फ़ोन खोजें">Search Token, Name, Phone</label>
+        <input type="search" id="adminSearch" class="form-control" placeholder="OPD-12, Rajesh, 98765..." oninput="RNCH.renderAdmin()" />
+      </div>
+      <div class="form-group">
+        <label for="filterDate" data-en="OPD Date" data-hi="दिनांक">OPD Date</label>
+        <input type="date" id="filterDate" class="form-control" onchange="RNCH.renderAdmin()" />
+      </div>
+      <div class="form-group">
+        <label for="filterPayment" data-en="Payment" data-hi="पेमेंट">Payment</label>
+        <select id="filterPayment" class="form-control" onchange="RNCH.renderAdmin()">
+          <option value="all">All</option>
+          <option value="paid">Paid</option>
+          <option value="unpaid">Unpaid</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="filterSource" data-en="Source" data-hi="स्रोत">Source</label>
+        <select id="filterSource" class="form-control" onchange="RNCH.renderAdmin()">
+          <option value="all">All</option>
+          <option value="Online">Online</option>
+          <option value="Walk-in">Walk-in</option>
+          <option value="Call">Call</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="filterStatus" data-en="Status" data-hi="स्थिति">Status</label>
+        <select id="filterStatus" class="form-control" onchange="RNCH.renderAdmin()">
+          <option value="all">All</option>
+          <option value="waiting">Waiting</option>
+          <option value="serving">In Consultation</option>
+          <option value="done">Done</option>
+        </select>
+      </div>
+    </section>
+
+    <!-- Queue Table -->
+    <section class="admin-table-wrap">
+      <table class="admin-table">
+        <thead>
+          <tr>
+            <th data-en="Token" data-hi="टोकन">Token</th>
+            <th data-en="Patient" data-hi="मरीज़">Patient</th>
+            <th data-en="Source / Date" data-hi="स्रोत / दिनांक">Source / Date</th>
+            <th data-en="Visit &amp; Fee" data-hi="विज़िट व शुल्क">Visit &amp; Fee</th>
+            <th data-en="Payment" data-hi="पेमेंट">Payment</th>
+            <th data-en="Status" data-hi="स्थिति">Status</th>
+            <th data-en="Actions" data-hi="कार्रवाई">Actions</th>
+          </tr>
+        </thead>
+        <tbody id="adminTableBody"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <!-- Add Call / Walk-in Modal -->
+  <div class="modal-backdrop" id="walkinModal" role="dialog" aria-modal="true" aria-labelledby="walkinTitle">
+    <div class="modal-card">
+      <button type="button" class="modal-close" aria-label="Close" onclick="RNCH.closeModal('walkinModal')">
+        <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+      <h3 id="walkinTitle" style="margin:0 0 14px;" data-en="Add Call / Walk-in Patient" data-hi="कॉल / वॉक-इन मरीज़ जोड़ें">Add Call / Walk-in Patient</h3>
+
+      <form id="walkinForm" novalidate>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="wkName" data-en="Patient Name *" data-hi="मरीज़ का नाम *">Patient Name *</label>
+            <input type="text" id="wkName" class="form-control" placeholder="Full name" />
+            <span class="error-text" id="err-wkName"></span>
+          </div>
+          <div class="form-group">
+            <label for="wkPhone" data-en="10-Digit Phone *" data-hi="10 अंकों का फ़ोन *">10-Digit Phone *</label>
+            <input type="tel" id="wkPhone" class="form-control" maxlength="10" inputmode="numeric" placeholder="9876543210" />
+            <span class="error-text" id="err-wkPhone"></span>
+          </div>
+          <div class="form-group">
+            <label for="wkAge" data-en="Age *" data-hi="आयु *">Age *</label>
+            <input type="number" id="wkAge" class="form-control" min="1" max="110" placeholder="40" />
+            <span class="error-text" id="err-wkAge"></span>
+          </div>
+          <div class="form-group">
+            <label for="wkGender" data-en="Gender *" data-hi="लिंग *">Gender *</label>
+            <select id="wkGender" class="form-control">
+              <option value="Male">Male</option>
+              <option value="Female">Female</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="wkSource" data-en="Booking Source" data-hi="स्रोत">Booking Source</label>
+            <select id="wkSource" class="form-control">
+              <option value="Walk-in">Walk-in (Reception)</option>
+              <option value="Call">Phone Call</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="wkVisitType" data-en="Visit Type" data-hi="विज़िट प्रकार">Visit Type</label>
+            <select id="wkVisitType" class="form-control">
+              <option value="new">New Patient (₹500)</option>
+              <option value="followup">Follow-up (₹300)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="wkPaid" data-en="Payment Status" data-hi="पेमेंट स्थिति">Payment Status</label>
+            <select id="wkPaid" class="form-control">
+              <option value="true">Paid (Cash/UPI at Desk)</option>
+              <option value="false">Unpaid (Collect Later)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="wkDate" data-en="OPD Date" data-hi="दिनांक">OPD Date</label>
+            <input type="date" id="wkDate" class="form-control" />
+          </div>
+          <div class="form-group full">
+            <label for="wkSymptoms" data-en="Chief Complaint" data-hi="मुख्य समस्या">Chief Complaint</label>
+            <input type="text" id="wkSymptoms" class="form-control" placeholder="Headache / Spine pain / Review" />
+          </div>
+          <div class="form-group full">
+            <button type="submit" class="btn btn-primary" style="width:100%;" data-en="Generate Token &amp; Add to Queue" data-hi="टोकन बनाएं व कतार में जोड़ें">Generate Token &amp; Add to Queue</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Printable OPD Parcha Modal -->
+  <div class="modal-backdrop" id="parchaModal" role="dialog" aria-modal="true" aria-labelledby="parchaHeading">
+    <div class="modal-card print-area" style="max-width:640px;">
+      <button type="button" class="modal-close no-print" aria-label="Close" onclick="RNCH.closeModal('parchaModal')">
+        <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid #061224;padding-bottom:12px;margin-bottom:14px;">
+        <div style="display:flex;gap:12px;align-items:center;">
+          <img src="../../assets/rnch-logo.png" alt="RNCH" style="width:46px;height:46px;border-radius:10px;" />
+          <div>
+            <h3 id="parchaHeading" style="margin:0;font-size:1.15rem;color:#061224;">Dr. Rakesh Neuro City Hospital</h3>
+            <div style="font-size:0.76rem;color:#475569;">Dr. Rakesh Singh (MBBS, MS, DNBss — Neurosurgeon, Ex-Max, B.L. Kapur &amp; GTB Delhi)</div>
+            <div style="font-size:0.74rem;color:#64748b;">01, Madhotanda Rd, Pilibhit | Ph: 8869883121, 8474913803</div>
+          </div>
+        </div>
+        <div style="text-align:right;">
+          <span style="font-size:0.7rem;font-weight:700;color:#64748b;text-transform:uppercase;">OPD Parcha</span>
+          <div id="parchaToken" style="font-family:var(--font-display);font-size:1.6rem;font-weight:700;color:#0891b2;">OPD-12</div>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px 16px;font-size:0.86rem;background:#f8fafc;padding:12px;border-radius:10px;border:1px solid #e2e8f0;margin-bottom:16px;">
+        <div><strong>Patient:</strong> <span id="parchaName">—</span></div>
+        <div><strong>Date:</strong> <span id="parchaDate">—</span></div>
+        <div><strong>Age / Gender:</strong> <span id="parchaAgeGender">—</span></div>
+        <div><strong>Mobile:</strong> <span id="parchaPhone">—</span></div>
+        <div><strong>Fee Status:</strong> <span id="parchaFeeStatus">—</span></div>
+        <div><strong>Complaint:</strong> <span id="parchaSymptoms">—</span></div>
+      </div>
+
+      <div style="border:1px dashed #cbd5e1;border-radius:10px;height:210px;padding:14px;display:flex;flex-direction:column;justify-content:space-between;margin-bottom:16px;">
+        <div style="font-size:0.78rem;font-weight:700;color:#64748b;text-transform:uppercase;">Rx / Clinical Notes &amp; Neuro Investigations (EEG / EMG / NCV / CT / MRI)</div>
+        <div style="display:flex;justify-content:space-between;font-size:0.76rem;color:#64748b;">
+          <span>BP: ________ | Pulse: ________ | SpO2: ________</span>
+          <span>Dr. Rakesh Singh (Signature)</span>
+        </div>
+      </div>
+
+      <div class="no-print" style="display:flex;justify-content:flex-end;gap:10px;">
+        <button type="button" class="btn btn-outline btn-sm" onclick="RNCH.closeModal('parchaModal')" data-en="Close" data-hi="बंद करें">Close</button>
+        <button type="button" class="btn btn-primary btn-sm" onclick="window.print()">
+          <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+          <span data-en="Print OPD Parcha" data-hi="पर्चा प्रिंट करें">Print OPD Parcha</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
